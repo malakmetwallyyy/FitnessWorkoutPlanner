@@ -16,7 +16,7 @@ function ExerciseLibrary() {
     return saved ? JSON.parse(saved) : []
   })
 
-  // Save favourites
+ 
   useEffect(() => {
     localStorage.setItem(
       'exerciseFavourites',
@@ -24,7 +24,7 @@ function ExerciseLibrary() {
     )
   }, [favourites])
 
-  // Add or remove a favourite
+
   function toggleFavourite(id) {
     if (favourites.includes(id)) {
       setFavourites(favourites.filter((item) => item !== id))
@@ -33,7 +33,7 @@ function ExerciseLibrary() {
     }
   }
 
-  // Filter exercises
+
   let filteredExercises = exercisesData.filter((exercise) => {
     const matchesSearch =
       exercise.name.toLowerCase().includes(search.toLowerCase()) ||
@@ -48,7 +48,7 @@ function ExerciseLibrary() {
     return matchesSearch && matchesCategory && matchesFavourite
   })
 
-  // Sort exercises
+ 
   if (sort === 'name') {
     filteredExercises.sort((a, b) =>
       a.name.localeCompare(b.name)

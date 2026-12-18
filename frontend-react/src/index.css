@@ -1,0 +1,77 @@
+
+@import "tailwindcss";
+
+/* Fitness Planner main theme */
+
+/* Make sizing easier to control */
+* {
+  box-sizing: border-box;
+}
+
+/* Page settings */
+html {
+  width: 100%;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+/* Main body */
+body {
+  margin: 0;
+  width: 100%;
+  min-width: 320px;
+  font-family: "Inter", Arial, sans-serif;
+  background-color: #0B1220;
+  color: #F8FAFC;
+}
+
+/* React root */
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Responsive images and videos */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Text selection color */
+::selection {
+  background: #10B981;
+  color: #022c22;
+}
+
+/* Page fade animation */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Apply this class to pages that need the animation */
+.page-fade {
+  animation: fade-up 0.35s ease-out;
+}
+
+/* Accessibility: reduce animations for users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

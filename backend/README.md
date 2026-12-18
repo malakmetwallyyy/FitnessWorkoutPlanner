@@ -1,12 +1,37 @@
-# Backend & Data
+# Backend & Mock API
 
-This directory contains mock data and resources for data handling and API integration in the Fitness & Workout Planner.
+This directory contains the mock REST backend used by the Fitness & Workout Planner frontend during Phase 4.
 
-## Planned Data
-- Exercise information
-- Workout routines
-- Workout history
-- Exercise categories and muscle groups
+## What it provides
 
-## Data Handling
-The project may use a public exercise API or a mock API, depending on the team's implementation.
+A json-server instance with pre-loaded data for:
+
+- `GET /users` – registered accounts
+- `GET /workouts` – workout sessions
+- `GET /exercises` – exercise library
+- `GET /measurements` – body measurements
+- `POST /auth/login` – demo login (returns a token + user)
+- `POST /auth/register` – demo registration
+
+Standard CRUD endpoints (`GET`, `POST`, `PUT`, `DELETE`) are available for `workouts`, `exercises`, and `measurements`.
+
+## Running the mock API
+
+From this folder:
+
+```bash
+npm install
+npm start
+```
+
+The API will be available at `http://localhost:3001`.
+
+### Demo login credentials
+
+| Email | Password |
+|-------|----------|
+| haifawehbe@gmail.com | Demo1234 |
+
+## Data file
+
+`db.json` holds the initial dataset. Changes made through the API are written back to this file while the server runs.

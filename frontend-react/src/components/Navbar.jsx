@@ -83,7 +83,7 @@ function Navbar() {
               <button
                 type="button"
                 onClick={toggleTheme}
-                className="rounded-lg border border-slate-600 px-4 py-2 text-left text-slate-100 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-emerald-400"
+                className="rounded-lg border border-slate-600 px-4 py-2 text-left text-slate-100 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-emerald-400 dark:bg-slate-800 dark:text-white"
                 aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
               >
                 {theme === 'dark' ? '☀️ Light' : '🌙 Dark'}

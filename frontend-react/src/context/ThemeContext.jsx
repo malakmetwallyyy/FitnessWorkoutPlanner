@@ -3,7 +3,6 @@ import { createContext, useState, useEffect } from 'react'
 export const ThemeContext = createContext()
 
 function ThemeProvider({ children }) {
-  // Read saved theme, fall back to system preference, then light
   const [theme, setTheme] = useState(() => {
     if (typeof window === 'undefined') {
       return 'light'
@@ -19,7 +18,6 @@ function ThemeProvider({ children }) {
       : 'light'
   })
 
-  // Apply the theme class to <html> and persist to localStorage
   useEffect(() => {
     const root = window.document.documentElement
 

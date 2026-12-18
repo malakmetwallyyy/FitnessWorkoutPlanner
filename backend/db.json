@@ -11,7 +11,11 @@
       "goal": "Improve Overall Fitness",
       "height": 165,
       "weight": 70,
-      "goals": ["Lose Weight", "Build Muscle", "Improve Overall Fitness"],
+      "goals": [
+        "Lose Weight",
+        "Build Muscle",
+        "Improve Overall Fitness"
+      ],
       "profileImage": "",
       "createdAt": "2026-10-01T10:00:00Z"
     }
@@ -25,7 +29,12 @@
       "duration": 45,
       "completed": true,
       "exercises": 6,
-      "muscleGroups": ["Chest", "Back", "Shoulders", "Arms"]
+      "muscleGroups": [
+        "Chest",
+        "Back",
+        "Shoulders",
+        "Arms"
+      ]
     },
     {
       "id": 2,
@@ -35,7 +44,10 @@
       "duration": 50,
       "completed": true,
       "exercises": 5,
-      "muscleGroups": ["Legs", "Glutes"]
+      "muscleGroups": [
+        "Legs",
+        "Glutes"
+      ]
     },
     {
       "id": 3,
@@ -45,7 +57,11 @@
       "duration": 40,
       "completed": true,
       "exercises": 6,
-      "muscleGroups": ["Chest", "Shoulders", "Triceps"]
+      "muscleGroups": [
+        "Chest",
+        "Shoulders",
+        "Triceps"
+      ]
     },
     {
       "id": 4,
@@ -55,7 +71,10 @@
       "duration": 45,
       "completed": true,
       "exercises": 6,
-      "muscleGroups": ["Back", "Biceps"]
+      "muscleGroups": [
+        "Back",
+        "Biceps"
+      ]
     },
     {
       "id": 5,
@@ -65,7 +84,23 @@
       "duration": 60,
       "completed": false,
       "exercises": 7,
-      "muscleGroups": ["Legs", "Glutes"]
+      "muscleGroups": [
+        "Legs",
+        "Glutes"
+      ]
+    },
+    {
+      "id": 1797597844971,
+      "name": "Chest & Triceps Workout",
+      "date": "2026-12-18",
+      "duration": 1,
+      "completed": true,
+      "exercises": 1,
+      "muscleGroups": [
+        "Chest",
+        "Triceps",
+        "Arms"
+      ]
     }
   ],
   "exercises": [
@@ -235,6 +270,15 @@
       "waist": 78,
       "hips": 98,
       "calories": 1800
+    },
+    {
+      "date": "2026-12-18",
+      "weight": 77,
+      "height": null,
+      "waist": null,
+      "chest": null,
+      "calories": null,
+      "id": 4
     }
   ],
   "auth": {

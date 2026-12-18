@@ -59,14 +59,14 @@ function Login() {
 
   return (
     <div className="flex min-h-screen items-center justify-center p-4">
-      <main className="w-full max-w-md space-y-6 rounded-2xl border border-slate-700 bg-[#111C2E] p-6 sm:p-8">
+      <main className="w-full max-w-md space-y-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111C2E] p-6 sm:p-8">
 
         <div className="space-y-2 text-center">
           <h1 className="text-3xl font-bold text-emerald-500">
             Fitness Planner
           </h1>
 
-          <p className="text-sm text-[#94A3B8]">
+          <p className="text-sm text-slate-500 dark:text-[#94A3B8]">
             Welcome back! Please login to your account.
           </p>
         </div>
@@ -119,7 +119,7 @@ function Login() {
 
         </form>
 
-        <div className="text-center text-sm text-[#94A3B8]">
+        <div className="text-center text-sm text-slate-500 dark:text-[#94A3B8]">
           Don't have an account?{' '}
           <Link
             to="/register"

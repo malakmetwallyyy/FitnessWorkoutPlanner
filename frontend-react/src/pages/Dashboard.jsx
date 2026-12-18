@@ -20,7 +20,7 @@ function Dashboard() {
     return (
       <div className="mx-auto max-w-7xl space-y-8">
         <h1 className="text-3xl font-bold sm:text-4xl">Dashboard</h1>
-        <p className="mt-2 text-slate-400">
+        <p className="mt-2 text-slate-500 dark:text-slate-400">
           Track your fitness progress and activity.
         </p>
         <section className="rounded-xl border border-red-500/30 bg-red-900/20 p-6 text-red-200">
@@ -178,11 +178,11 @@ function Dashboard() {
 
       {/* Page heading */}
       <section>
-        <h1 className="text-3xl font-bold sm:text-4xl">
+        <h1 className="text-3xl font-bold sm:text-4xl text-slate-900 dark:text-white">
           Dashboard
         </h1>
 
-        <p className="mt-2 text-slate-400">
+        <p className="mt-2 text-slate-500 dark:text-slate-400">
           Track your fitness progress and activity.
         </p>
       </section>
@@ -211,9 +211,9 @@ function Dashboard() {
       </section>
 
       {/* Weekly activity */}
-      <section className="rounded-xl border border-slate-700 bg-slate-900 p-6">
+      <section className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
 
-        <h2 className="mb-6 text-xl font-semibold">
+        <h2 className="mb-6 text-xl font-semibold text-slate-900 dark:text-white">
           Weekly Activity
         </h2>
 
@@ -225,7 +225,7 @@ function Dashboard() {
               className="flex h-full flex-1 flex-col items-center justify-end gap-2"
             >
 
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 {workout.duration}
               </p>
 
@@ -237,7 +237,7 @@ function Dashboard() {
                 }}
               />
 
-              <p className="text-sm text-slate-400">
+              <p className="text-sm text-slate-500 dark:text-slate-400">
                 {workout.name}
               </p>
 
@@ -246,20 +246,20 @@ function Dashboard() {
 
         </div>
 
-        <p className="mt-4 text-sm text-slate-400">
+        <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
           Workout duration in minutes
         </p>
 
       </section>
 
       {/* Muscle group progress */}
-      <section className="rounded-xl border border-slate-700 bg-slate-900 p-6">
+      <section className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
 
-        <h2 className="mb-2 text-xl font-semibold">
+        <h2 className="mb-2 text-xl font-semibold text-slate-900 dark:text-white">
           Muscle Group Progress
         </h2>
 
-        <p className="mb-6 text-sm text-slate-400">
+        <p className="mb-6 text-sm text-slate-500 dark:text-slate-400">
           Percentage of completed workouts targeting each muscle group.
         </p>
 
@@ -269,7 +269,7 @@ function Dashboard() {
             <div key={muscle.name}>
 
               <div className="mb-2 flex justify-between">
-                <p className="text-slate-300">
+                <p className="text-slate-600 dark:text-slate-300">
                   {muscle.name}
                 </p>
 
@@ -278,7 +278,7 @@ function Dashboard() {
                 </p>
               </div>
 
-              <div className="h-3 rounded-full bg-slate-700">
+              <div className="h-3 rounded-full bg-slate-300 dark:bg-slate-700">
 
                 <div
                   className="h-3 rounded-full bg-emerald-500"

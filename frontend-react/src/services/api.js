@@ -27,7 +27,7 @@ async function request(endpoint, options = {}) {
       try {
         const errorData = await response.json()
         message = errorData.message || message
-      } catch (_) {
+      } catch {
         // ignore if body is not JSON
       }
       throw new Error(message)
@@ -40,9 +40,9 @@ async function request(endpoint, options = {}) {
     return await response.json()
   } catch (error) {
     if (error.name === 'TypeError' && error.message.includes('fetch')) {
-      throw new Error('Network error: unable to reach the API. Is the mock server running?')
+      throw new Error('Network error: unable to reach the API. Is the mock server running?', { cause: error })
     }
-    throw error
+    throw new Error(error.message, { cause: error })
   }
 }
 

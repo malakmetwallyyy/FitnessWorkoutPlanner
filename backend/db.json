@@ -101,6 +101,19 @@
         "Triceps",
         "Arms"
       ]
+    },
+    {
+      "id": 1797622504154,
+      "name": "Chest & Triceps Workout",
+      "date": "2026-12-18",
+      "duration": 1,
+      "completed": true,
+      "exercises": 1,
+      "muscleGroups": [
+        "Chest",
+        "Triceps",
+        "Arms"
+      ]
     }
   ],
   "exercises": [

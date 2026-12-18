@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 
-import { saveData, getData, removeData } from '../frontend-react/src/utils/storage'
+import { saveData, getData, removeData } from '../src/utils/storage'
 
 describe('storage utils', () => {
   beforeEach(() => {

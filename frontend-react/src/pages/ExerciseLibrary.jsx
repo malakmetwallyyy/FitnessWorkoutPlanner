@@ -117,7 +117,7 @@ function ExerciseLibrary() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search exercises..."
-          className="w-full rounded-lg border border-slate-600 bg-slate-800 px-4 py-3 text-slate-100"
+          className="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-white"
           aria-label="Search exercises"
         />
 
@@ -126,7 +126,7 @@ function ExerciseLibrary() {
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="rounded-lg border border-slate-600 bg-slate-800 px-4 py-3"
+            className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg p-3 text-slate-900 dark:text-white"
             aria-label="Filter by muscle group"
           >
             <option value="All">All Muscle Groups</option>
@@ -139,7 +139,7 @@ function ExerciseLibrary() {
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value)}
-            className="rounded-lg border border-slate-600 bg-slate-800 px-4 py-3"
+            className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg p-3 text-slate-900 dark:text-white"
             aria-label="Sort exercises"
           >
             <option value="name">Sort by Name</option>
@@ -148,7 +148,7 @@ function ExerciseLibrary() {
 
           <button
             onClick={() => setShowFavourites(!showFavourites)}
-            className="rounded-lg border border-slate-600 px-4 py-3 hover:bg-slate-800"
+            className="rounded-lg border border-slate-300 dark:border-slate-600 px-4 py-3 text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-slate-800"
           >
             {showFavourites ? '⭐ Showing Favourites' : '⭐ View Favourites'}
           </button>
@@ -170,7 +170,7 @@ function ExerciseLibrary() {
         ))}
 
         {filteredExercises.length === 0 && (
-          <p className="rounded-xl border border-slate-700 bg-slate-900 p-6 text-center text-slate-400 sm:col-span-2 lg:col-span-3">
+          <p className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 text-center text-slate-500 dark:text-slate-400 sm:col-span-2 lg:col-span-3">
             No exercises found. Try changing your search or filters.
           </p>
         )}

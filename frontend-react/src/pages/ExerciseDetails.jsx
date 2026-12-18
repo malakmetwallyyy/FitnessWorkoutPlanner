@@ -14,14 +14,6 @@ function ExerciseDetails() {
     (item) => item.id === Number(id)
   )
 
-  if (loading) {
-    return (
-      <div className="mx-auto max-w-4xl py-12">
-        <LoadingSpinner text="Loading exercise details..." />
-      </div>
-    )
-  }
-
   const [favourites, setFavourites] = useState(() => {
     const saved = localStorage.getItem('exerciseFavourites')
     return saved ? JSON.parse(saved) : []
@@ -46,11 +38,19 @@ function ExerciseDetails() {
     )
   }, [routine])
 
+  if (loading) {
+    return (
+      <div className="mx-auto max-w-4xl py-12">
+        <LoadingSpinner text="Loading exercise details..." />
+      </div>
+    )
+  }
+
   if (!exercise) {
     return (
       <div className="mx-auto max-w-4xl space-y-5">
-        <h1 className="text-3xl font-bold">Exercise Not Found</h1>
-        <p className="text-slate-400">
+        <h1 className="text-3xl font-bold text-slate-900 dark:text-white">Exercise Not Found</h1>
+        <p className="text-slate-500 dark:text-slate-400">
           This exercise does not exist.
         </p>
         <Link to="/exercises" className="text-emerald-400">
@@ -84,12 +84,12 @@ function ExerciseDetails() {
 
       <Link
         to="/exercises"
-        className="inline-block rounded-lg border border-slate-600 px-4 py-3 hover:bg-slate-800"
+        className="inline-block rounded-lg border border-slate-300 dark:border-slate-600 px-4 py-3 text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-slate-800"
       >
         ← Back to Library
       </Link>
 
-      <article className="space-y-6 rounded-2xl border border-slate-700 bg-slate-900 p-4 sm:p-6">
+      <article className="space-y-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 sm:p-6">
 
         <div className="flex flex-col gap-6 md:flex-row">
 
@@ -105,19 +105,19 @@ function ExerciseDetails() {
               {exercise.category}
             </span>
 
-            <h1 className="text-3xl font-bold">
+            <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
               {exercise.name}
             </h1>
 
-            <p className="text-slate-400">
+            <p className="text-slate-500 dark:text-slate-400">
               Target muscles: {exercise.targetMuscles}
             </p>
 
-            <p className="text-slate-400">
+            <p className="text-slate-500 dark:text-slate-400">
               Equipment: {exercise.equipment}
             </p>
 
-            <p className="text-slate-400">
+            <p className="text-slate-500 dark:text-slate-400">
               Difficulty: {exercise.difficulty}
             </p>
 
@@ -129,7 +129,7 @@ function ExerciseDetails() {
 
               <button
                 onClick={toggleFavourite}
-                className="rounded-lg border border-slate-600 px-4 py-2 hover:bg-slate-800"
+                className="rounded-lg border border-slate-300 dark:border-slate-600 px-4 py-2 text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-slate-800"
               >
                 {isFavourite ? '❤️ In Favourites' : '🤍 Add to Favourites'}
               </button>
@@ -138,26 +138,26 @@ function ExerciseDetails() {
           </div>
         </div>
 
-        <hr className="border-slate-700" />
+        <hr className="border-slate-200 dark:border-slate-700" />
 
         <section>
-          <h2 className="mb-3 text-xl font-semibold">
+          <h2 className="mb-3 text-xl font-semibold text-slate-900 dark:text-white">
             Step-by-Step Instructions
           </h2>
 
-          <ol className="list-inside list-decimal space-y-2 text-slate-300">
+          <ol className="list-inside list-decimal space-y-2 text-slate-600 dark:text-slate-300">
             {exercise.instructions.map((step, index) => (
               <li key={index}>{step}</li>
             ))}
           </ol>
         </section>
 
-        <section className="rounded-xl border border-amber-500/40 bg-slate-800/60 p-4">
+        <section className="rounded-xl border border-amber-500/40 bg-slate-200/60 dark:bg-slate-800/60 p-4">
           <h2 className="mb-3 text-xl font-semibold text-amber-400">
             ⚠️ Safety Tips & Common Mistakes
           </h2>
 
-          <ul className="list-inside list-disc space-y-2 text-slate-300">
+          <ul className="list-inside list-disc space-y-2 text-slate-600 dark:text-slate-300">
             {exercise.safetyTips.map((tip, index) => (
               <li key={index}>{tip}</li>
             ))}

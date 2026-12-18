@@ -8,7 +8,7 @@ import Button from '../components/Button'
 import { validateRegister } from '../utils/validation'
 
 const selectClass =
-  'w-full rounded-lg border border-slate-700 bg-slate-800 p-3 text-white outline-none focus:border-emerald-500'
+  'w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 p-3 text-slate-900 dark:text-white outline-none focus:border-emerald-500'
 
 function Register() {
   const { register } = useContext(AppContext)
@@ -64,14 +64,14 @@ function Register() {
 
   return (
     <div className="flex min-h-screen items-center justify-center p-4">
-      <main className="my-8 w-full max-w-lg space-y-6 rounded-2xl border border-slate-700 bg-[#111C2E] p-6 sm:p-8">
+      <main className="my-8 w-full max-w-lg space-y-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111C2E] p-6 sm:p-8">
 
         <div className="space-y-2 text-center">
           <h1 className="text-3xl font-bold text-emerald-500">
             Create Account
           </h1>
 
-          <p className="text-sm text-[#94A3B8]">
+          <p className="text-sm text-slate-500 dark:text-[#94A3B8]">
             Join us and start tracking your fitness journey.
           </p>
         </div>
@@ -111,7 +111,7 @@ function Register() {
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="flex flex-col gap-2">
-              <label htmlFor="gender" className="font-medium text-slate-300">
+              <label htmlFor="gender" className="font-medium text-slate-600 dark:text-slate-300">
                 Gender
               </label>
 
@@ -129,7 +129,7 @@ function Register() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <label htmlFor="goal" className="font-medium text-slate-300">
+              <label htmlFor="goal" className="font-medium text-slate-600 dark:text-slate-300">
                 Fitness Goal
               </label>
 
@@ -189,7 +189,7 @@ function Register() {
 
         </form>
 
-        <div className="text-center text-sm text-[#94A3B8]">
+        <div className="text-center text-sm text-slate-500 dark:text-[#94A3B8]">
           Already have an account?{' '}
           <Link
             to="/login"

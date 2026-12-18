@@ -1,4 +1,4 @@
-import { useContext, useState, useEffect } from 'react'
+import { useContext, useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 
 import { AppContext } from '../context/AppContext'
@@ -20,15 +20,6 @@ function EditProfile() {
   const [goal, setGoal] = useState(
     user.goal || 'Improve Overall Fitness'
   )
-
-  // Update form values if user information changes
-  useEffect(() => {
-    setName(user.name)
-    setEmail(user.email)
-    setAge(user.age)
-    setGender(user.gender || '')
-    setGoal(user.goal || 'Improve Overall Fitness')
-  }, [user])
 
   // Save changes
   function handleSubmit(event) {
@@ -54,17 +45,17 @@ function EditProfile() {
 
       {/* Page heading */}
       <section>
-        <h1 className="text-3xl font-bold sm:text-4xl">
+        <h1 className="text-3xl font-bold sm:text-4xl text-slate-900 dark:text-white">
           Edit Profile
         </h1>
 
-        <p className="mt-2 text-slate-400">
+        <p className="mt-2 text-slate-500 dark:text-slate-400">
           Update your personal information and fitness goals.
         </p>
       </section>
 
       {/* Edit form */}
-      <section className="rounded-xl border border-slate-700 bg-slate-900 p-6">
+      <section className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
 
         <form onSubmit={handleSubmit} className="space-y-5">
 
@@ -97,14 +88,14 @@ function EditProfile() {
           {/* Gender */}
           <div className="flex flex-col gap-2">
 
-            <label className="font-medium text-slate-300">
+            <label className="font-medium text-slate-600 dark:text-slate-300">
               Gender
             </label>
 
             <select
               value={gender}
               onChange={(event) => setGender(event.target.value)}
-              className="rounded-lg border border-slate-700 bg-slate-800 p-3 text-white"
+              className="rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 p-3 text-slate-900 dark:text-white"
               required
             >
               <option value="">Select Gender</option>
@@ -118,14 +109,14 @@ function EditProfile() {
           {/* Fitness goal */}
           <div className="flex flex-col gap-2">
 
-            <label className="font-medium text-slate-300">
+            <label className="font-medium text-slate-600 dark:text-slate-300">
               Fitness Goal
             </label>
 
             <select
               value={goal}
               onChange={(event) => setGoal(event.target.value)}
-              className="rounded-lg border border-slate-700 bg-slate-800 p-3 text-white"
+              className="rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 p-3 text-slate-900 dark:text-white"
               required
             >
               <option value="Lose Weight">Lose Weight</option>
@@ -146,7 +137,7 @@ function EditProfile() {
 
             <Link
               to="/profile"
-              className="rounded-lg border border-slate-600 px-5 py-2.5 font-semibold text-slate-200 hover:bg-slate-800"
+              className="rounded-lg border border-slate-300 dark:border-slate-600 px-5 py-2.5 font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800"
             >
               Cancel
             </Link>

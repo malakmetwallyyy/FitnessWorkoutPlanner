@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 
 const styles = {
-  primary: 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 hover:shadow-lg hover:shadow-emerald-500/20',
-  outline: 'border border-slate-600 text-slate-100 hover:bg-slate-800 hover:border-slate-500',
+  primary: 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 dark:text-slate-900 hover:shadow-lg hover:shadow-emerald-500/20',
+  outline: 'border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-slate-800 hover:border-slate-400 dark:hover:border-slate-500',
   danger: 'bg-red-600 hover:bg-red-500 text-white'
 }
 

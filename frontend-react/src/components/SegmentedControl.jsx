@@ -4,7 +4,7 @@ function SegmentedControl({ label, options, value, onChange }) {
     <div
       role="group"
       aria-label={label}
-      className="inline-flex rounded-lg border border-slate-700 bg-slate-900 p-1"
+      className="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-1"
     >
       {options.map((option) => (
         <button
@@ -14,10 +14,9 @@ function SegmentedControl({ label, options, value, onChange }) {
           aria-pressed={value === option.value}
           className={`rounded-md px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-emerald-400 ${
             value === option.value
-              ? 'bg-emerald-500 text-slate-950'
-              : 'text-slate-300 hover:bg-slate-800'
-          }`}
-        >
+              ? 'bg-emerald-500 text-slate-950 dark:text-slate-900'
+              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800'
+          }`}>
           {option.label}
         </button>
       ))}

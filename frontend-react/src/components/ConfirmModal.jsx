@@ -27,14 +27,14 @@ function ConfirmModal({ isOpen, onConfirm, onClose, title = 'Delete item?', conf
         role="dialog"
         aria-modal="true"
         aria-labelledby="confirm-title"
-        className="w-full max-w-md rounded-xl border border-slate-700 bg-slate-900 p-6"
+        className="w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6"
         onClick={(event) => event.stopPropagation()}
       >
-        <h2 id="confirm-title" className="mb-4 text-xl font-bold text-white">
+        <h2 id="confirm-title" className="mb-4 text-xl font-bold text-slate-900 dark:text-white">
           {title}
         </h2>
 
-        <p className="mb-6 text-slate-300">
+        <p className="mb-6 text-slate-600 dark:text-slate-300">
           This action cannot be undone.
         </p>
 
@@ -42,7 +42,7 @@ function ConfirmModal({ isOpen, onConfirm, onClose, title = 'Delete item?', conf
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-slate-600 px-4 py-2 text-slate-300 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-emerald-400"
+            className="rounded-lg border border-slate-300 dark:border-slate-600 px-4 py-2 text-slate-900 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-emerald-400"
           >
             Cancel
           </button>

@@ -14,7 +14,7 @@ function NotFound() {
         Page Not Found
       </h2>
 
-      <p className="mt-2 text-slate-400">
+      <p className="mt-2 text-slate-500 dark:text-slate-400">
         Sorry, the page you are looking for does not exist.
       </p>
 

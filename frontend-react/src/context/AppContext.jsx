@@ -126,7 +126,7 @@ function AppProvider({ children }) {
           setWorkouts(Array.isArray(woList) ? woList : workoutData)
           setMeasurements(Array.isArray(meList) ? meList : measurementData)
         }
-      } catch (err) {
+      } catch {
         // API unreachable: keep using local / mock data. The app still works.
         if (!cancelled) {
           setError(
@@ -166,7 +166,7 @@ function AppProvider({ children }) {
 
         return null
       }
-    } catch (err) {
+    } catch {
       // API down or wrong credentials: fall back to local accounts below
     }
 
@@ -208,7 +208,7 @@ function AppProvider({ children }) {
         setToken(data.token)
         return null
       }
-    } catch (err) {
+    } catch {
       // API down: fall back to local registration below
     }
 

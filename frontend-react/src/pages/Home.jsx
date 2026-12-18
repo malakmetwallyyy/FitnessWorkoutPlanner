@@ -22,7 +22,7 @@ function Home() {
     return (
       <div className="mx-auto max-w-7xl space-y-8">
         <h1 className="text-3xl font-bold sm:text-4xl">Home</h1>
-        <p className="mt-2 text-slate-400">Welcome back, {user.name}!</p>
+        <p className="mt-2 text-slate-500 dark:text-slate-400">Welcome back, {user.name}!</p>
         <section className="rounded-xl border border-red-500/30 bg-red-900/20 p-6 text-red-200">
           {error}
         </section>
@@ -115,7 +115,7 @@ function Home() {
           Welcome back, {user.name}!
         </h1>
 
-        <p className="mt-2 text-slate-400">
+        <p className="mt-2 text-slate-500 dark:text-slate-400">
           Keep going! Every workout brings you closer to your goal.
         </p>
       </section>
@@ -150,7 +150,7 @@ function Home() {
       </section>
 
       {/* Next workout */}
-      <section className="rounded-2xl border border-slate-700 bg-slate-900 p-6">
+      <section className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
 
         <p className="text-sm font-semibold text-emerald-400">
           YOUR NEXT WORKOUT
@@ -158,15 +158,15 @@ function Home() {
 
         {nextWorkout ? (
           <>
-            <h2 className="mt-2 text-2xl font-bold">
+            <h2 className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
               {nextWorkout.name}
             </h2>
 
-            <p className="mt-2 text-slate-400">
+            <p className="mt-2 text-slate-500 dark:text-slate-400">
               Get ready for your next training session!
             </p>
 
-            <div className="mt-4 flex flex-wrap gap-5 text-sm text-slate-300">
+            <div className="mt-4 flex flex-wrap gap-5 text-sm text-slate-600 dark:text-slate-300">
               <p>Duration: {nextWorkout.duration} minutes</p>
               <p>Exercises: {nextWorkout.exercises}</p>
             </div>
@@ -179,11 +179,11 @@ function Home() {
           </>
         ) : (
           <>
-            <h2 className="mt-2 text-2xl font-bold">
+            <h2 className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
               No Upcoming Workouts
             </h2>
 
-            <p className="mt-2 text-slate-400">
+            <p className="mt-2 text-slate-500 dark:text-slate-400">
               You have no scheduled workouts. Add a new workout to get started.
             </p>
 
@@ -198,17 +198,17 @@ function Home() {
       </section>
 
       {/* Current routine */}
-      <section className="rounded-xl border border-slate-700 bg-slate-900 p-5">
+      <section className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5">
 
-        <h2 className="text-xl font-semibold">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
           Current Routine
         </h2>
 
-        <p className="mt-2 text-slate-400">
+        <p className="mt-2 text-slate-500 dark:text-slate-400">
           Push / Pull / Legs / Upper / Lower
         </p>
 
-        <p className="mt-1 text-sm text-slate-400">
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
           A weekly routine focused on strength and fitness.
         </p>
 

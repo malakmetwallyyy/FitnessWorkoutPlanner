@@ -65,18 +65,18 @@ function Measurements() {
         <div>
           <p className="mb-2 text-emerald-400">TRACK YOUR PROGRESS</p>
 
-          <h1 className="text-3xl font-bold md:text-4xl">
+          <h1 className="text-3xl font-bold md:text-4xl text-slate-900 dark:text-white">
             Body Measurements
           </h1>
 
-          <p className="mt-2 text-slate-400">
+          <p className="mt-2 text-slate-500 dark:text-slate-400">
             Record your weight, body measurements, and daily calories over time.
           </p>
         </div>
 
         <Link
           to="/profile"
-          className="rounded-lg border border-slate-600 px-4 py-3 text-slate-100 hover:bg-slate-800 text-center"
+          className="rounded-lg border border-slate-300 dark:border-slate-600 px-4 py-3 text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-slate-800 text-center"
         >
           ← Back to Profile
         </Link>
@@ -91,9 +91,9 @@ function Measurements() {
         </p>
       )}
 
-      <section className="rounded-2xl border border-slate-700 bg-slate-900 p-4 sm:p-6">
+      <section className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 sm:p-6">
 
-        <h2 className="mb-6 text-xl font-semibold md:text-2xl">
+        <h2 className="mb-6 text-xl font-semibold md:text-2xl text-slate-900 dark:text-white">
           Log New Measurement
         </h2>
 
@@ -102,7 +102,7 @@ function Measurements() {
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
 
             <div className="space-y-2">
-              <label htmlFor="weight" className="text-sm text-slate-400">
+              <label htmlFor="weight" className="text-sm text-slate-500 dark:text-slate-400">
                 Weight (kg) <span className="text-red-400">*</span>
               </label>
 
@@ -116,12 +116,12 @@ function Measurements() {
                 onChange={handleChange}
                 required
                 placeholder="e.g. 78.5"
-                className="w-full rounded-lg border border-slate-600 bg-slate-800 px-4 py-3 text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="height" className="text-sm text-slate-400">
+              <label htmlFor="height" className="text-sm text-slate-500 dark:text-slate-400">
                 Height (cm)
               </label>
 
@@ -133,12 +133,12 @@ function Measurements() {
                 value={formData.height}
                 onChange={handleChange}
                 placeholder="e.g. 178"
-                className="w-full rounded-lg border border-slate-600 bg-slate-800 px-4 py-3 text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="waist" className="text-sm text-slate-400">
+              <label htmlFor="waist" className="text-sm text-slate-500 dark:text-slate-400">
                 Waist (cm)
               </label>
 
@@ -151,12 +151,12 @@ function Measurements() {
                 value={formData.waist}
                 onChange={handleChange}
                 placeholder="e.g. 82"
-                className="w-full rounded-lg border border-slate-600 bg-slate-800 px-4 py-3 text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="chest" className="text-sm text-slate-400">
+              <label htmlFor="chest" className="text-sm text-slate-500 dark:text-slate-400">
                 Chest (cm)
               </label>
 
@@ -169,12 +169,12 @@ function Measurements() {
                 value={formData.chest}
                 onChange={handleChange}
                 placeholder="e.g. 100"
-                className="w-full rounded-lg border border-slate-600 bg-slate-800 px-4 py-3 text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="calories" className="text-sm text-slate-400">
+              <label htmlFor="calories" className="text-sm text-slate-500 dark:text-slate-400">
                 Daily Calorie Intake (kcal)
               </label>
 
@@ -186,12 +186,12 @@ function Measurements() {
                 value={formData.calories}
                 onChange={handleChange}
                 placeholder="e.g. 2400"
-                className="w-full rounded-lg border border-slate-600 bg-slate-800 px-4 py-3 text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="date" className="text-sm text-slate-400">
+              <label htmlFor="date" className="text-sm text-slate-500 dark:text-slate-400">
                 Date of measurement <span className="text-red-400">*</span>
               </label>
 
@@ -202,7 +202,7 @@ function Measurements() {
                 value={formData.date}
                 onChange={handleChange}
                 required
-                className="w-full rounded-lg border border-slate-600 bg-slate-800 px-4 py-3 text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
@@ -218,9 +218,9 @@ function Measurements() {
         </form>
       </section>
 
-      <section className="rounded-2xl border border-slate-700 bg-slate-900 p-4 sm:p-6">
+      <section className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 sm:p-6">
 
-        <h2 className="mb-4 text-xl font-semibold md:text-2xl">
+        <h2 className="mb-4 text-xl font-semibold md:text-2xl text-slate-900 dark:text-white">
           Previous Measurements
         </h2>
 
@@ -228,7 +228,7 @@ function Measurements() {
           <table className="w-full border-collapse text-left text-sm">
 
             <thead>
-              <tr className="border-b border-slate-700 text-slate-400">
+              <tr className="border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400">
                 <th className="px-4 py-3 font-medium">Date</th>
                 <th className="px-4 py-3 font-medium">Weight</th>
                 <th className="px-4 py-3 font-medium">Height</th>
@@ -238,11 +238,11 @@ function Measurements() {
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-slate-700">
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
 
               {measurements.length === 0 ? (
                 <tr>
-                  <td colSpan="6" className="px-4 py-6 text-center text-slate-400">
+                  <td colSpan="6" className="px-4 py-6 text-center text-slate-500 dark:text-slate-400">
                     No measurements recorded yet.
                   </td>
                 </tr>
@@ -250,29 +250,29 @@ function Measurements() {
                 [...measurements]
                   .sort((a, b) => new Date(b.date) - new Date(a.date))
                   .map((measurement) => (
-                    <tr key={measurement.id} className="hover:bg-slate-800/50">
+                    <tr key={measurement.id} className="hover:bg-slate-200/50 dark:hover:bg-slate-800/50">
 
                       <td className="px-4 py-3 font-medium text-emerald-400">
                         {measurement.date}
                       </td>
 
-                      <td className="px-4 py-3">
+                      <td className="px-4 py-3 text-slate-900 dark:text-white">
                         {measurement.weight} kg
                       </td>
 
-                      <td className="px-4 py-3">
+                      <td className="px-4 py-3 text-slate-900 dark:text-white">
                         {measurement.height ?? '—'}{measurement.height ? ' cm' : ''}
                       </td>
 
-                      <td className="px-4 py-3">
+                      <td className="px-4 py-3 text-slate-900 dark:text-white">
                         {measurement.waist ?? '—'}{measurement.waist ? ' cm' : ''}
                       </td>
 
-                      <td className="px-4 py-3">
+                      <td className="px-4 py-3 text-slate-900 dark:text-white">
                         {measurement.chest ?? '—'}{measurement.chest ? ' cm' : ''}
                       </td>
 
-                      <td className="px-4 py-3">
+                      <td className="px-4 py-3 text-slate-900 dark:text-white">
                         {measurement.calories ?? '—'}{measurement.calories != null ? ' kcal' : ''}
                       </td>
 

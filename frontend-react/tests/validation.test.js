@@ -5,7 +5,7 @@ import {
   validateRegister,
   isValidEmail,
   isValidPassword
-} from '../frontend-react/src/utils/validation'
+} from '../src/utils/validation'
 
 describe('validation utils', () => {
   it('accepts a valid login', () => {

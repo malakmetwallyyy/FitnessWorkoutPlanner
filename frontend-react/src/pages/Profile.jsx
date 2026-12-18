@@ -12,17 +12,17 @@ function Profile() {
 
       {/* Page heading */}
       <section>
-        <h1 className="text-3xl font-bold sm:text-4xl">
+        <h1 className="text-3xl font-bold sm:text-4xl text-slate-900 dark:text-white">
           My Profile
         </h1>
 
-        <p className="mt-2 text-slate-400">
+        <p className="mt-2 text-slate-500 dark:text-slate-400">
           View your personal information and fitness preferences.
         </p>
       </section>
 
       {/* Profile information */}
-      <section className="rounded-xl border border-slate-700 bg-slate-900 p-6">
+      <section className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
 
         <div className="flex flex-wrap items-center gap-5">
 
@@ -34,11 +34,11 @@ function Profile() {
 
           <div className="flex-1">
 
-            <h2 className="text-2xl font-bold">
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
               {user.name}
             </h2>
 
-            <p className="mt-1 text-slate-400">
+            <p className="mt-1 text-slate-500 dark:text-slate-400">
               {user.email}
             </p>
 
@@ -59,50 +59,50 @@ function Profile() {
       </section>
 
       {/* Personal information */}
-      <section className="rounded-xl border border-slate-700 bg-slate-900 p-6">
+      <section className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
 
-        <h2 className="text-xl font-semibold">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
           Personal Information
         </h2>
 
         <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
 
           <div>
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-slate-500 dark:text-slate-400">
               Full Name
             </p>
 
-            <p className="mt-1 font-medium">
+            <p className="mt-1 font-medium text-slate-900 dark:text-white">
               {user.name}
             </p>
           </div>
 
           <div>
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-slate-500 dark:text-slate-400">
               Email Address
             </p>
 
-            <p className="mt-1 break-words font-medium">
+            <p className="mt-1 break-words font-medium text-slate-900 dark:text-white">
               {user.email}
             </p>
           </div>
 
           <div>
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-slate-500 dark:text-slate-400">
               Age
             </p>
 
-            <p className="mt-1 font-medium">
+            <p className="mt-1 font-medium text-slate-900 dark:text-white">
               {user.age} years
             </p>
           </div>
 
           <div>
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-slate-500 dark:text-slate-400">
               Gender
             </p>
 
-            <p className="mt-1 font-medium">
+            <p className="mt-1 font-medium text-slate-900 dark:text-white">
               {user.gender || 'Not specified'}
             </p>
           </div>
@@ -112,9 +112,9 @@ function Profile() {
       </section>
 
       {/* Fitness goal */}
-      <section className="rounded-xl border border-slate-700 bg-slate-900 p-6">
+      <section className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
 
-        <h2 className="text-xl font-semibold">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
           Your Current Fitness Goal
         </h2>
 
@@ -124,7 +124,7 @@ function Profile() {
 
         <Link
           to="/edit-profile"
-          className="text-sm text-slate-400 hover:text-emerald-400"
+          className="text-sm text-slate-500 dark:text-slate-400 hover:text-emerald-400"
         >
           Goal Setting →
         </Link>
@@ -132,19 +132,19 @@ function Profile() {
       </section>
 
       {/* Fitness information */}
-      <section className="rounded-xl border border-slate-700 bg-slate-900 p-6">
+      <section className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
 
-        <h2 className="text-xl font-semibold">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
           Fitness Information
         </h2>
 
-        <p className="mt-2 text-slate-400">
+        <p className="mt-2 text-slate-500 dark:text-slate-400">
           View your measurements and other fitness information.
         </p>
 
         <Link
           to="/measurements"
-          className="mt-4 inline-block rounded-lg border border-slate-600 px-4 py-3 font-semibold text-slate-100 hover:bg-slate-800"
+          className="mt-4 inline-block rounded-lg border border-slate-300 dark:border-slate-600 px-4 py-3 font-semibold text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-slate-800"
         >
           View Measurements
         </Link>

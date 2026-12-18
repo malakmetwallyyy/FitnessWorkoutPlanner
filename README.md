@@ -1,31 +1,36 @@
 # Fitness & Workout Planner 🏋️
 
-A responsive web application designed to help users plan workout routines, log completed exercises, and track their fitness progress through a fitness dashboard.
+A responsive React web application designed to help users plan workouts, explore exercises, record workout activities, and track their fitness progress through an interactive dashboard.
 
 ## About the Project
 
-The Fitness & Workout Planner aims to make workout management easier by helping users organize exercise routines, record workout activities, browse exercises, and monitor fitness progress.
+The Fitness & Workout Planner aims to make workout management easier by helping users organize workout routines, record exercise activities, browse an exercise library, and monitor their fitness progress.
 
 This project is being developed as part of **SW 302 – User Interface Development Course** at Zewail City of Science, Technology and Innovation, Fall 2026.
 
-## Planned Features
+## Features
 
+- **User Authentication:** Register, log in, and log out using the application's demo authentication system.
+- **Home Page:** View a welcome message, weekly workout summary, current streak, and upcoming workout.
 - **Workout Dashboard:** View workout statistics, activity summaries, and progress visualizations.
-- **Exercise Library:** Browse, search, and filter exercises.
-- **Exercise Details:** Explore exercise instructions, target muscles, and safety tips.
-- **Routine Builder:** Create and organize personalized workout routines.
-- **Workout Logging:** Record completed exercises, sets, repetitions, and workout duration.
+- **Exercise Library:** Browse, search, filter, sort, and explore available exercises.
+- **Exercise Details:** View exercise descriptions, instructions, target muscles, equipment, and safety tips.
+- **Workout Logging:** Start workouts, select exercises, manage sets, and record completed workout sessions.
 - **User Profile:** View and edit personal information and fitness goals.
-- **Progress Tracking:** Monitor workout consistency and fitness progress.
-- **Responsive Design:** Access the application on desktop and mobile devices.
-- **Accessible Interface:** Follow good accessibility practices using semantic HTML, appropriate labels, and keyboard-friendly controls.
+- **Progress Tracking:** Add and view body measurements and monitor fitness progress.
+- **Data Persistence:** Save application data using browser localStorage so it remains available after refreshing the page.
+- **Responsive Design:** Access the application on desktop, tablet, and mobile devices.
+- **Reusable Components:** Use shared React components to maintain consistent layouts and styling.
 
 ## Technologies
 
-- **HTML5** — Page structure and content.
-- **Tailwind CSS v4** — Styling and responsive layouts.
-- **JavaScript** — To be added where needed for interactive functionality.
-- **React** — Planned for future development only if required by the project's implementation plan.
+- **React:** Building reusable UI components and managing application state.
+- **Vite:** Development server and build tool.
+- **JavaScript (ES6+):** Application functionality and data handling.
+- **Tailwind CSS v4:** Styling and responsive layouts.
+- **React Router:** Navigation and routing between application pages.
+- **Recharts:** Data visualization and workout charts, if included in the installed project dependencies.
+- **Browser localStorage:** Client-side data persistence.
 
 ## Team Members
 
@@ -35,62 +40,64 @@ This project is being developed as part of **SW 302 – User Interface Developme
 | Mariam Sherif | 202401189 | Team Member |
 | Osama Mohsen | 202401039 | Team Member |
 
-## Project Structure
+## Running the Application Locally
 
-```text
-FitnessWorkoutPlanner/
-├── docs/                   # Project documentation and designs
-├── frontend/               # Frontend pages and styling
-│   ├── src/
-│   │   ├── input.css       # Tailwind CSS input
-│   │   └── output.css      # Generated CSS
-│   ├── index.html          # Home page
-│   ├── dashboard.html      # Fitness dashboard
-│   ├── workout.html        # Workout page
-│   ├── exercise-library.html
-│   ├── exercise-details.html
-│   ├── measurements.html
-│   ├── profile.html
-│   ├── edit-info.html      # Edit profile page
-│   ├── login.html
-│   └── register.html
-├── backend/                # Planned backend and API integration
-├── tests/                  # Testing documentation and test cases
-└── deployment/              # Setup and deployment instructions
-```
+### Prerequisites
 
-## Running the Frontend Locally
+- Node.js
+- npm
+- Git
 
-1. Clone the repository.
-2. Open a terminal in the `frontend/` directory.
-3. Install the dependencies:
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/malakmetwallyyy/FitnessWorkoutPlanner.git
+   ```
+
+2. Open the project folder:
+
+   ```bash
+   cd FitnessWorkoutPlanner
+   ```
+
+3. Navigate to the React application:
+
+   ```bash
+   cd frontend-react
+   ```
+
+4. Install the required dependencies:
 
    ```bash
    npm install
    ```
 
-4. Start the Tailwind CSS development process:
+5. Start the development server:
 
    ```bash
    npm run dev
    ```
 
-5. Open `frontend/index.html` using a local development server, such as the VS Code Live Server extension.
+6. Open the local URL displayed in the terminal (usually `http://localhost:5173/`) in your browser.
+
+## Data and Authentication
+
+The application uses mock data stored in JavaScript files as its initial data source.
+
+React Context is used to share application data and functions between pages. Browser localStorage is used to preserve user information, workouts, exercises, and measurements between sessions.
+
+Authentication is implemented on the frontend for demonstration purposes. It is not connected to a production authentication server or database.
 
 ## Project Status
 
-**Phase 2 — UI Design and Static HTML Prototype**
+**Phase 3 — React Application Development**
 
-The project includes HTML pages for the main application sections and a shared Tailwind CSS setup. The team is developing a consistent visual design system and responsive page layouts.
-
-The current prototype focuses on the user interface. Features such as saving workout data, authentication, and persistent profile updates may require additional JavaScript and backend implementation.
+The project has been migrated from the Phase 2 static HTML prototype to a React application. It includes reusable components, client-side routing, shared state management, form validation, interactive features, responsive layouts, and local data persistence.
 
 ## UI/UX Design
 
 The UI/UX design and wireframes for the Fitness & Workout Planner were created using Figma.
 
 [View Figma Design](https://www.figma.com/make/bKcGDnDMRCkYMR5HI5lGav/Fitness-Workout-Planner-UI?p=f&t=FjZDvHs9df5HIZQs-0&preview-route=%2Flogin)
-
-## Documentation
-
-Project documentation, wireframes, mockups, design-system references, reports, and other deliverables are maintained in the `docs/` directory as they become available.

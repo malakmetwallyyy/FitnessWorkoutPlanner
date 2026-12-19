@@ -1,5 +1,5 @@
-import { useState, useEffect, useMemo, useCallback, useContext } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useState, useEffect, useMemo, useCallback, useContext, useRef } from 'react'
+import { useSearchParams, useLocation } from 'react-router-dom'
 
 import { AppContext } from '../context/AppContext'
 import { ToastContext } from '../components/ToastProvider'
@@ -7,11 +7,18 @@ import PageHeader from '../components/PageHeader'
 import LoadingSpinner from '../components/LoadingSpinner'
 import ConfirmModal from '../components/ConfirmModal'
 import ExerciseCard from '../components/ExerciseCard'
+import ApiWarning from '../components/ApiWarning'
+import useDebounce from '../hooks/useDebounce'
+import useLocalStorage from '../hooks/useLocalStorage'
+
+const SEARCH_DEBOUNCE_MS = 300
 
 function ExerciseLibrary() {
   const { exercises, loading, error, deleteExercise } = useContext(AppContext)
   const { showToast } = useContext(ToastContext)
   const [searchParams, setSearchParams] = useSearchParams()
+  const location = useLocation()
+  const searchInputRef = useRef(null)
 
   const [search, setSearch] = useState(searchParams.get('search') || '')
   const [category, setCategory] = useState(searchParams.get('category') || 'All')
@@ -19,32 +26,40 @@ function ExerciseLibrary() {
   const [showFavourites, setShowFavourites] = useState(false)
   const [deleteId, setDeleteId] = useState(null)
 
-  const [favourites, setFavourites] = useState(() => {
-    const saved = localStorage.getItem('exerciseFavourites')
-    return saved ? JSON.parse(saved) : []
-  })
+  // Custom hooks:
+  // - useDebounce delays filtering until the user pauses typing.
+  // - useLocalStorage keeps favourites in sync with localStorage.
+  const debouncedSearch = useDebounce(search, SEARCH_DEBOUNCE_MS)
+  const [favourites, setFavourites] = useLocalStorage('exerciseFavourites', [])
 
+  // Focus the search box when the user presses Ctrl+K (KeyboardShortcuts
+  // navigates here with state.focusSearch = true).
   useEffect(() => {
-    localStorage.setItem('exerciseFavourites', JSON.stringify(favourites))
-  }, [favourites])
+    if (location.state?.focusSearch) {
+      searchInputRef.current?.focus()
+    }
+  }, [location])
 
   // Keep the URL in sync with the current filters so views are bookmarkable
   useEffect(() => {
     const params = new URLSearchParams()
-    if (search) params.set('search', search)
+    if (debouncedSearch) params.set('search', debouncedSearch)
     if (category && category !== 'All') params.set('category', category)
     if (sort && sort !== 'name') params.set('sort', sort)
-    setSearchParams(params)
-  }, [search, category, sort, setSearchParams])
+    setSearchParams(params, { replace: true })
+  }, [debouncedSearch, category, sort, setSearchParams])
 
-  const toggleFavourite = useCallback((id) => {
-    setFavourites((current) => {
-      if (current.includes(id)) {
-        return current.filter((item) => item !== id)
-      }
-      return [...current, id]
-    })
-  }, [])
+  const toggleFavourite = useCallback(
+    (id) => {
+      setFavourites((current) => {
+        if (current.includes(id)) {
+          return current.filter((item) => item !== id)
+        }
+        return [...current, id]
+      })
+    },
+    [setFavourites]
+  )
 
   const handleDelete = useCallback((id) => {
     setDeleteId(id)
@@ -52,17 +67,27 @@ function ExerciseLibrary() {
 
   const confirmDelete = useCallback(async () => {
     if (!deleteId) return
-    await deleteExercise(deleteId)
+
+    const id = deleteId
     setDeleteId(null)
-    showToast('Exercise deleted.', 'success')
+
+    const deleted = await deleteExercise(id)
+
+    if (deleted) {
+      showToast('Exercise deleted.', 'success')
+    } else {
+      showToast('Could not delete the exercise. It was restored.', 'error')
+    }
   }, [deleteId, deleteExercise, showToast])
 
   // Memoized filtering / sorting so the list does not recompute on every render
   const filteredExercises = useMemo(() => {
+    const query = debouncedSearch.trim().toLowerCase()
+
     let result = exercises.filter((exercise) => {
       const matchesSearch =
-        exercise.name.toLowerCase().includes(search.toLowerCase()) ||
-        exercise.targetMuscles.toLowerCase().includes(search.toLowerCase())
+        exercise.name.toLowerCase().includes(query) ||
+        exercise.targetMuscles.toLowerCase().includes(query)
 
       const matchesCategory = category === 'All' || exercise.category === category
 
@@ -79,24 +104,13 @@ function ExerciseLibrary() {
     }
 
     return result
-  }, [exercises, search, category, sort, showFavourites, favourites])
+  }, [exercises, debouncedSearch, category, sort, showFavourites, favourites])
 
   if (loading) {
     return (
       <div className="mx-auto max-w-7xl">
         <PageHeader title="Exercise Library" description="Search and filter exercises to build your next workout." />
         <LoadingSpinner text="Loading exercises from the server..." />
-      </div>
-    )
-  }
-
-  if (error) {
-    return (
-      <div className="mx-auto max-w-7xl space-y-8">
-        <PageHeader title="Exercise Library" description="Search and filter exercises to build your next workout." />
-        <section className="rounded-xl border border-red-300 bg-red-50 p-6 text-red-700 dark:border-red-500/30 dark:bg-red-950/30 dark:text-red-300">
-          {error}
-        </section>
       </div>
     )
   }
@@ -109,10 +123,14 @@ function ExerciseLibrary() {
         description="Search and filter exercises to build your next workout."
       />
 
+      {error && <ApiWarning message={error} />}
+
       {/* Search and filters */}
       <section className="space-y-4">
 
         <input
+          ref={searchInputRef}
+          id="exercise-search"
           type="search"
           value={search}
           onChange={(e) => setSearch(e.target.value)}

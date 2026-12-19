@@ -6,6 +6,7 @@ import { AppContext } from '../context/AppContext'
 import DataCard from '../components/DataCard'
 import Button from '../components/Button'
 import LoadingSpinner from '../components/LoadingSpinner'
+import ApiWarning from '../components/ApiWarning'
 
 function Home() {
   const { user, workouts, loading, error } = useContext(AppContext)
@@ -14,18 +15,6 @@ function Home() {
     return (
       <div className="mx-auto max-w-7xl py-12">
         <LoadingSpinner text="Loading your fitness summary..." />
-      </div>
-    )
-  }
-
-  if (error) {
-    return (
-      <div className="mx-auto max-w-7xl space-y-8">
-        <h1 className="text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl">Home</h1>
-        <p className="mt-2 text-slate-500 dark:text-slate-400">Welcome back, {user.name}!</p>
-        <section className="rounded-xl border border-red-300 bg-red-50 p-6 text-red-700 dark:border-red-500/30 dark:bg-red-950/30 dark:text-red-300">
-          {error}
-        </section>
       </div>
     )
   }
@@ -104,6 +93,8 @@ function Home() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-8">
+
+      {error && <ApiWarning message={error} />}
 
       {/* Welcome section */}
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/20">

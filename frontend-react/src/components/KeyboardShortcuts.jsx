@@ -11,7 +11,8 @@ function KeyboardShortcuts() {
     function handleKey(event) {
       if ((event.ctrlKey || event.metaKey) && event.key === 'k') {
         event.preventDefault()
-        navigate('/exercises')
+        // Open the library and ask the page to focus its search box.
+        navigate('/exercises', { state: { focusSearch: true } })
       }
     }
 

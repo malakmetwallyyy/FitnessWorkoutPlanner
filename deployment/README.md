@@ -27,20 +27,24 @@ npm run dev     # Vite dev server, usually http://localhost:5173
 ### Demo login credentials
 
 | Email | Password |
-|-------|----------|
+|---|---|
 | haifawehbe@gmail.com | Demo1234 |
 
-## Live deployment (Track 4 - Bonus)
+## Live deployment (Bonus Track 4)
 
 The frontend can be deployed to a static hosting provider such as **Vercel** or **Netlify**.
+
+**SPA routing is already configured:**
+- Vercel: `frontend-react/vercel.json` rewrites all routes to `/index.html`.
+- Netlify: `frontend-react/public/_redirects` contains `/* /index.html 200` (copied into `dist/` on build).
 
 ### Vercel (recommended)
 
 1. Push the repository to GitHub.
 2. Import the project in Vercel.
 3. Set the **Root Directory** to `frontend-react`.
-4. Add build command: `npm run build`
-5. Add output directory: `dist`
+4. Framework preset: Vite (or set Build command `npm run build`, Output directory `dist`).
+5. (Optional) Add environment variable `VITE_API_URL` if you host the mock API separately.
 6. Deploy. The live URL is shown in the Vercel dashboard.
 
 ### Netlify
@@ -50,18 +54,24 @@ The frontend can be deployed to a static hosting provider such as **Vercel** or 
 3. Set **Base directory** to `frontend-react`.
 4. Build command: `npm run build`
 5. Publish directory: `dist`
-6. Deploy.
+6. (Optional) Add environment variable `VITE_API_URL`.
+7. Deploy.
+
+> **Offline/local data on the deployed site:** on a static host without a backend, the app shows a
+> non-blocking amber "Offline mode" banner and continues working with local seed/localStorage data.
+> For full API sync on the live site, host the mock API somewhere and set `VITE_API_URL`.
 
 ## CI / CD
 
-A GitHub Actions workflow (`.github/workflows/ci.yml`) runs on every push and pull request. It:
+A GitHub Actions workflow (`.github/workflows/ci.yml`) runs on every push and pull request to `main`. It:
 
-1. Installs frontend dependencies.
-2. Runs `npm run build` (production build).
-3. Runs `npm test` (Vitest + React Testing Library).
+1. Installs frontend dependencies (Node 20 with npm cache).
+2. Runs `npm run lint`.
+3. Runs `npm run build` (production build with lazy-loaded chunks).
+4. Runs `npm test` (Vitest + React Testing Library — 8 files, 34 tests).
 
 ## Live URL
 
-Add your deployed frontend URL here after publishing:
+Add the deployed frontend URL here after publishing:
 
-- Production URL: `https://your-app.vercel.app` (example)
+- Production URL: `https://your-app.vercel.app` (replace with the real deployed URL)

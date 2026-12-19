@@ -251,13 +251,21 @@ function AppProvider({ children }) {
     removeData('fwp_token')
   }
 
-  // Update the currently logged-in user's information
-  function updateUser(changes) {
+  // Update the currently logged-in user's information.
+  // The local state/localStorage update happens immediately; the mock API
+  // call is best-effort so profile editing also works in offline mode.
+  async function updateUser(changes) {
     setUsers((currentUsers) =>
       currentUsers.map((account) =>
         account.id === sessionId ? { ...account, ...changes } : account
       )
     )
+
+    try {
+      await api.updateUser(changes.id, changes)
+    } catch {
+      // API unavailable or account only exists locally: keep the local change.
+    }
   }
 
   // ---------------- WORKOUTS (via API) ----------------
@@ -340,17 +348,35 @@ function AppProvider({ children }) {
     }
   }
 
+  // Optimistic delete: remove the exercise from the UI immediately, then call
+  // the API. If the server rejects the request, restore the previous list and
+  // return false so the page can show an error toast. If the API is simply
+  // offline, keep the change locally so the app still works without a server.
   async function deleteExercise(id) {
+    const previousExercises = exercises
+
+    setExercises((currentExercises) =>
+      currentExercises.filter((exercise) => exercise.id !== id)
+    )
+
     try {
       await api.deleteExercise(id)
-      setExercises((currentExercises) =>
-        currentExercises.filter((exercise) => exercise.id !== id)
-      )
+      return true
     } catch (err) {
+      const apiIsOffline = err.message
+        .toLowerCase()
+        .includes('unable to reach the api')
+
+      if (apiIsOffline) {
+        setError(
+          'Mock API is not running. Changes are saved locally. Start backend/ to sync with the server.'
+        )
+        return true
+      }
+
+      setExercises(previousExercises)
       setError(err.message)
-      setExercises((currentExercises) =>
-        currentExercises.filter((exercise) => exercise.id !== id)
-      )
+      return false
     }
   }
 

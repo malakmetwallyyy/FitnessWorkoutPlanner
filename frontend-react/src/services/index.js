@@ -16,6 +16,7 @@ export {
   createMeasurement,
   updateMeasurement,
   deleteMeasurement,
+  updateUser,
   loginUser,
   registerUser
 } from './api'

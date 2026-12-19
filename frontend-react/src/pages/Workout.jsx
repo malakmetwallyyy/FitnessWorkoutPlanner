@@ -4,13 +4,14 @@ import { useNavigate } from 'react-router-dom'
 
 import { AppContext } from '../context/AppContext'
 import { ToastContext } from '../components/ToastProvider'
+import ApiWarning from '../components/ApiWarning'
 
 const inputClass =
   'w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2 py-2 text-center text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-500'
 
 function Workout() {
   const navigate = useNavigate()
-  const { addWorkout, exercises: libraryExercises } = useContext(AppContext)
+  const { addWorkout, exercises: libraryExercises, error } = useContext(AppContext)
   const { showToast } = useContext(ToastContext)
 
   const [seconds, setSeconds] = useState(0)
@@ -226,6 +227,8 @@ function Workout() {
         </button>
 
       </header>
+
+      {error && <ApiWarning message={error} />}
 
       <section className="grid grid-cols-2 gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/20">
 

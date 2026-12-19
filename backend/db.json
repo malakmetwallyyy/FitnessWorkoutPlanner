@@ -88,32 +88,6 @@
         "Legs",
         "Glutes"
       ]
-    },
-    {
-      "id": 1797597844971,
-      "name": "Chest & Triceps Workout",
-      "date": "2026-12-18",
-      "duration": 1,
-      "completed": true,
-      "exercises": 1,
-      "muscleGroups": [
-        "Chest",
-        "Triceps",
-        "Arms"
-      ]
-    },
-    {
-      "id": 1797622504154,
-      "name": "Chest & Triceps Workout",
-      "date": "2026-12-18",
-      "duration": 1,
-      "completed": true,
-      "exercises": 1,
-      "muscleGroups": [
-        "Chest",
-        "Triceps",
-        "Arms"
-      ]
     }
   ],
   "exercises": [
@@ -283,15 +257,6 @@
       "waist": 78,
       "hips": 98,
       "calories": 1800
-    },
-    {
-      "date": "2026-12-18",
-      "weight": 77,
-      "height": null,
-      "waist": null,
-      "chest": null,
-      "calories": null,
-      "id": 4
     }
   ],
   "auth": {

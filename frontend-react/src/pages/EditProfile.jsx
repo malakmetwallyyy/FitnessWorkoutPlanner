@@ -22,19 +22,19 @@ function EditProfile() {
   )
 
   // Save changes
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
 
     const updatedUser = {
       ...user,
-      name: name,
-      email: email,
+      name: name.trim(),
+      email: email.trim(),
       age: Number(age),
       gender: gender,
       goal: goal
     }
 
-    updateUser(updatedUser)
+    await updateUser(updatedUser)
 
     showToast('Profile updated.', 'success')
     navigate('/profile')

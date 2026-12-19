@@ -4,9 +4,10 @@ import { Link } from 'react-router-dom'
 
 import { AppContext } from '../context/AppContext'
 import { ToastContext } from '../components/ToastProvider'
+import ApiWarning from '../components/ApiWarning'
 
 function Measurements() {
-  const { measurements, addMeasurement } = useContext(AppContext)
+  const { measurements, addMeasurement, error } = useContext(AppContext)
   const { showToast } = useContext(ToastContext)
 
   const [formData, setFormData] = useState({
@@ -60,6 +61,8 @@ function Measurements() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-8">
+
+      {error && <ApiWarning message={error} />}
 
       <section className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>

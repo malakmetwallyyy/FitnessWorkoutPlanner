@@ -11,8 +11,8 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
-  // Force the automatic JSX runtime (React 19 style) so source .jsx files do
-  // not need a default `import React`.
+  // Force the automatic JSX runtime (React 19 style) so source .jsx files
+  // and test files do not need a default `import React`.
   esbuild: {
     jsx: 'automatic'
   },

@@ -1,42 +1,23 @@
 
-import { useState, useEffect, useContext } from 'react'
+import { useContext } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
 import { AppContext } from '../context/AppContext'
 import Button from '../components/Button'
 import LoadingSpinner from '../components/LoadingSpinner'
+import ApiWarning from '../components/ApiWarning'
+import useLocalStorage from '../hooks/useLocalStorage'
 
 function ExerciseDetails() {
   const { id } = useParams()
-  const { exercises, loading } = useContext(AppContext)
+  const { exercises, loading, error } = useContext(AppContext)
 
   const exercise = exercises.find(
     (item) => item.id === Number(id)
   )
 
-  const [favourites, setFavourites] = useState(() => {
-    const saved = localStorage.getItem('exerciseFavourites')
-    return saved ? JSON.parse(saved) : []
-  })
-
-  const [routine, setRoutine] = useState(() => {
-    const saved = localStorage.getItem('exerciseRoutine')
-    return saved ? JSON.parse(saved) : []
-  })
-
-  useEffect(() => {
-    localStorage.setItem(
-      'exerciseFavourites',
-      JSON.stringify(favourites)
-    )
-  }, [favourites])
-
-  useEffect(() => {
-    localStorage.setItem(
-      'exerciseRoutine',
-      JSON.stringify(routine)
-    )
-  }, [routine])
+  const [favourites, setFavourites] = useLocalStorage('exerciseFavourites', [])
+  const [routine, setRoutine] = useLocalStorage('exerciseRoutine', [])
 
   if (loading) {
     return (
@@ -88,6 +69,8 @@ function ExerciseDetails() {
       >
         ← Back to Library
       </Link>
+
+      {error && <ApiWarning message={error} />}
 
       <article className="space-y-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/20 sm:p-6">
 

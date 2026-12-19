@@ -3,7 +3,9 @@
 // Every request uses fetch() with async/await and try/catch.
 // A small simulated delay is added so loading states can be demonstrated.
 
-const BASE_URL = 'http://localhost:3001'
+// The API URL can be overridden at build time with VITE_API_URL
+// (for example when the mock API is hosted separately from the frontend).
+const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001'
 const SIMULATED_DELAY = 500 // milliseconds
 
 function delay(ms) {
@@ -129,6 +131,16 @@ export function updateMeasurement(id, measurement) {
 export function deleteMeasurement(id) {
   return request(`/measurements/${id}`, {
     method: 'DELETE'
+  })
+}
+
+// ---------------- USERS ----------------
+
+export function updateUser(id, changes) {
+  // PATCH merges the changed fields so fields like the password are kept
+  return request(`/users/${id}`, {
+    method: 'PATCH',
+    body: JSON.stringify(changes)
   })
 }
 

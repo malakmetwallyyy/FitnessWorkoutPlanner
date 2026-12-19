@@ -4,6 +4,7 @@ import { useContext } from 'react'
 import { AppContext } from '../context/AppContext'
 import DataCard from '../components/DataCard'
 import LoadingSpinner from '../components/LoadingSpinner'
+import ApiWarning from '../components/ApiWarning'
 
 function Dashboard() {
   const { workouts, loading, error } = useContext(AppContext)
@@ -12,20 +13,6 @@ function Dashboard() {
     return (
       <div className="mx-auto max-w-7xl py-12">
         <LoadingSpinner text="Loading your workout data..." />
-      </div>
-    )
-  }
-
-  if (error) {
-    return (
-      <div className="mx-auto max-w-7xl space-y-8">
-        <h1 className="text-3xl font-bold sm:text-4xl">Dashboard</h1>
-        <p className="mt-2 text-slate-500 dark:text-slate-400">
-          Track your fitness progress and activity.
-        </p>
-        <section className="rounded-xl border border-red-300 bg-red-50 p-6 text-red-700 dark:border-red-500/30 dark:bg-red-950/30 dark:text-red-300">
-          {error}
-        </section>
       </div>
     )
   }
@@ -186,6 +173,8 @@ function Dashboard() {
           Track your fitness progress and activity.
         </p>
       </section>
+
+      {error && <ApiWarning message={error} />}
 
       {/* Statistics */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">

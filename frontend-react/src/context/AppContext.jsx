@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- context and provider intentionally live together */
 import { createContext, useState, useEffect } from 'react'
 
 import { saveData, getData, removeData } from '../utils/storage'

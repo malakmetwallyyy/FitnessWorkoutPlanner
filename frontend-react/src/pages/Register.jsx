@@ -8,7 +8,7 @@ import Button from '../components/Button'
 import { validateRegister } from '../utils/validation'
 
 const selectClass =
-  'w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 p-3 text-slate-900 dark:text-white outline-none focus:border-emerald-500'
+  'w-full rounded-lg border border-slate-300 bg-white p-3 text-slate-900 outline-none transition-colors focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-600 dark:bg-slate-800 dark:text-white'
 
 function Register() {
   const { register } = useContext(AppContext)
@@ -63,15 +63,24 @@ function Register() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center p-4">
-      <main className="my-8 w-full max-w-lg space-y-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111C2E] p-6 sm:p-8">
+    <div className="flex min-h-screen items-center justify-center px-4 py-10">
+      <main className="w-full max-w-lg space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/60 sm:p-8 dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/30">
 
-        <div className="space-y-2 text-center">
-          <h1 className="text-3xl font-bold text-emerald-500">
-            Create Account
+        <div className="space-y-3 text-center">
+          <span
+            aria-hidden="true"
+            className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500 text-slate-950 shadow-sm shadow-emerald-500/30"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="h-6 w-6">
+              <path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11" />
+            </svg>
+          </span>
+
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Create <span className="text-emerald-600 dark:text-emerald-400">Account</span>
           </h1>
 
-          <p className="text-sm text-slate-500 dark:text-[#94A3B8]">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Join us and start tracking your fitness journey.
           </p>
         </div>
@@ -81,7 +90,7 @@ function Register() {
           {formError && (
             <p
               role="alert"
-              className="rounded-lg border border-red-400 bg-red-950/40 p-3 text-sm text-red-200"
+              className="rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-950/30 dark:text-red-300"
             >
               {formError}
             </p>
@@ -111,7 +120,7 @@ function Register() {
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="flex flex-col gap-2">
-              <label htmlFor="gender" className="font-medium text-slate-600 dark:text-slate-300">
+              <label htmlFor="gender" className="text-sm font-medium text-slate-700 dark:text-slate-300">
                 Gender
               </label>
 
@@ -129,7 +138,7 @@ function Register() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <label htmlFor="goal" className="font-medium text-slate-600 dark:text-slate-300">
+              <label htmlFor="goal" className="text-sm font-medium text-slate-700 dark:text-slate-300">
                 Fitness Goal
               </label>
 
@@ -189,11 +198,11 @@ function Register() {
 
         </form>
 
-        <div className="text-center text-sm text-slate-500 dark:text-[#94A3B8]">
+        <div className="text-center text-sm text-slate-500 dark:text-slate-400">
           Already have an account?{' '}
           <Link
             to="/login"
-            className="font-semibold text-emerald-500 hover:underline"
+            className="font-semibold text-emerald-600 hover:underline dark:text-emerald-400"
           >
             Login here
           </Link>

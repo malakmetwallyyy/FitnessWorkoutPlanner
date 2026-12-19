@@ -1,9 +1,9 @@
 // A single toast notification item.
 function Toast({ toast, onRemove }) {
   const typeClasses = {
-    success: 'border-emerald-500 bg-emerald-900/90 text-emerald-100',
-    error: 'border-red-500 bg-red-900/90 text-red-100',
-    info: 'border-blue-500 bg-blue-900/90 text-blue-100'
+    success: 'border-emerald-500/70 bg-emerald-600 text-white dark:bg-emerald-950/95 dark:text-emerald-100',
+    error: 'border-red-500/70 bg-red-600 text-white dark:bg-red-950/95 dark:text-red-100',
+    info: 'border-sky-500/70 bg-sky-600 text-white dark:bg-sky-950/95 dark:text-sky-100'
   }
 
   return (
@@ -11,7 +11,7 @@ function Toast({ toast, onRemove }) {
       key={toast.id}
       role="alert"
       aria-live="polite"
-      className={`flex items-start gap-3 rounded-lg border px-4 py-3 shadow-lg ${typeClasses[toast.type] || typeClasses.info} animate-in fade-in slide-in-from-right-2 duration-300`}
+      className={`flex items-start gap-3 rounded-xl border px-4 py-3 shadow-lg ${typeClasses[toast.type] || typeClasses.info}`}
     >
       <span className="shrink-0 rounded-full bg-white/20 p-1">{toast.icon}</span>
 
@@ -20,9 +20,10 @@ function Toast({ toast, onRemove }) {
       </div>
 
       <button
+        type="button"
         onClick={onRemove}
         aria-label="Dismiss notification"
-        className="rounded p-1 text-white/70 hover:text-white focus-visible:outline-2 focus-visible:outline-white"
+        className="rounded p-1 text-white/75 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-white"
       >
         ×
       </button>

@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- context and provider intentionally live together */
 import { createContext, useState, useCallback, useEffect } from 'react'
 
 import Toast from './Toast'
@@ -5,9 +6,9 @@ import Toast from './Toast'
 export const ToastContext = createContext()
 
 const icons = {
-  success: '✔',
-  error: '✖',
-  info: 'ℹ'
+  success: '✓',
+  error: '✕',
+  info: 'i'
 }
 
 function ToastProvider({ children }) {
@@ -41,7 +42,7 @@ function ToastProvider({ children }) {
       {children}
 
       {/* Toast container positioned at top-right */}
-      <div className="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none">
+      <div className="pointer-events-none fixed right-4 top-4 z-50 flex flex-col gap-2">
         {toasts.map((toast) => (
           <div key={toast.id} className="pointer-events-auto">
             <Toast toast={toast} onRemove={removeToast} />

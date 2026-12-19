@@ -58,15 +58,24 @@ function Login() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center p-4">
-      <main className="w-full max-w-md space-y-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111C2E] p-6 sm:p-8">
+    <div className="flex min-h-screen items-center justify-center px-4 py-10">
+      <main className="w-full max-w-md space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/60 sm:p-8 dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/30">
 
-        <div className="space-y-2 text-center">
-          <h1 className="text-3xl font-bold text-emerald-500">
-            Fitness Planner
+        <div className="space-y-3 text-center">
+          <span
+            aria-hidden="true"
+            className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500 text-slate-950 shadow-sm shadow-emerald-500/30"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="h-6 w-6">
+              <path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11" />
+            </svg>
+          </span>
+
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Fitness <span className="text-emerald-600 dark:text-emerald-400">Planner</span>
           </h1>
 
-          <p className="text-sm text-slate-500 dark:text-[#94A3B8]">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Welcome back! Please login to your account.
           </p>
         </div>
@@ -76,7 +85,7 @@ function Login() {
           {formError && (
             <p
               role="alert"
-              className="rounded-lg border border-red-400 bg-red-950/40 p-3 text-sm text-red-200"
+              className="rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-950/30 dark:text-red-300"
             >
               {formError}
             </p>
@@ -119,11 +128,11 @@ function Login() {
 
         </form>
 
-        <div className="text-center text-sm text-slate-500 dark:text-[#94A3B8]">
+        <div className="text-center text-sm text-slate-500 dark:text-slate-400">
           Don't have an account?{' '}
           <Link
             to="/register"
-            className="font-semibold text-emerald-500 hover:underline"
+            className="font-semibold text-emerald-600 hover:underline dark:text-emerald-400"
           >
             Register here
           </Link>

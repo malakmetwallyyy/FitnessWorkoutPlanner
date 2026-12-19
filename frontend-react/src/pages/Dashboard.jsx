@@ -23,7 +23,7 @@ function Dashboard() {
         <p className="mt-2 text-slate-500 dark:text-slate-400">
           Track your fitness progress and activity.
         </p>
-        <section className="rounded-xl border border-red-500/30 bg-red-900/20 p-6 text-red-200">
+        <section className="rounded-xl border border-red-300 bg-red-50 p-6 text-red-700 dark:border-red-500/30 dark:bg-red-950/30 dark:text-red-300">
           {error}
         </section>
       </div>
@@ -178,7 +178,7 @@ function Dashboard() {
 
       {/* Page heading */}
       <section>
-        <h1 className="text-3xl font-bold sm:text-4xl text-slate-900 dark:text-white">
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
           Dashboard
         </h1>
 
@@ -211,7 +211,7 @@ function Dashboard() {
       </section>
 
       {/* Weekly activity */}
-      <section className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/20">
 
         <h2 className="mb-6 text-xl font-semibold text-slate-900 dark:text-white">
           Weekly Activity
@@ -233,7 +233,8 @@ function Dashboard() {
                 className="w-full rounded-t-md bg-emerald-500"
                 style={{
                   height: `${(workout.duration / highestDuration) * 150}px`,
-                  minHeight: workout.duration === 0 ? '4px' : '0'
+                  minHeight: workout.duration === 0 ? '4px' : '0',
+                  opacity: workout.duration === 0 ? 0.35 : 1
                 }}
               />
 
@@ -253,7 +254,7 @@ function Dashboard() {
       </section>
 
       {/* Muscle group progress */}
-      <section className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/20">
 
         <h2 className="mb-2 text-xl font-semibold text-slate-900 dark:text-white">
           Muscle Group Progress
@@ -273,12 +274,12 @@ function Dashboard() {
                   {muscle.name}
                 </p>
 
-                <p className="text-emerald-400">
+                <p className="text-emerald-600 dark:text-emerald-400">
                   {muscle.progress}%
                 </p>
               </div>
 
-              <div className="h-3 rounded-full bg-slate-300 dark:bg-slate-700">
+              <div className="h-3 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
 
                 <div
                   className="h-3 rounded-full bg-emerald-500"

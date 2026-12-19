@@ -94,7 +94,7 @@ function ExerciseLibrary() {
     return (
       <div className="mx-auto max-w-7xl space-y-8">
         <PageHeader title="Exercise Library" description="Search and filter exercises to build your next workout." />
-        <section className="rounded-xl border border-red-500/30 bg-red-900/20 p-6 text-red-200">
+        <section className="rounded-xl border border-red-300 bg-red-50 p-6 text-red-700 dark:border-red-500/30 dark:bg-red-950/30 dark:text-red-300">
           {error}
         </section>
       </div>
@@ -117,7 +117,7 @@ function ExerciseLibrary() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search exercises..."
-          className="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-white"
+          className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-500"
           aria-label="Search exercises"
         />
 
@@ -126,7 +126,7 @@ function ExerciseLibrary() {
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg p-3 text-slate-900 dark:text-white"
+            className="rounded-lg border border-slate-300 bg-white p-3 text-slate-900 outline-none transition-colors focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
             aria-label="Filter by muscle group"
           >
             <option value="All">All Muscle Groups</option>
@@ -139,7 +139,7 @@ function ExerciseLibrary() {
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value)}
-            className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg p-3 text-slate-900 dark:text-white"
+            className="rounded-lg border border-slate-300 bg-white p-3 text-slate-900 outline-none transition-colors focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
             aria-label="Sort exercises"
           >
             <option value="name">Sort by Name</option>
@@ -148,7 +148,12 @@ function ExerciseLibrary() {
 
           <button
             onClick={() => setShowFavourites(!showFavourites)}
-            className="rounded-lg border border-slate-300 dark:border-slate-600 px-4 py-3 text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-slate-800"
+            aria-pressed={showFavourites}
+            className={`rounded-lg border px-4 py-3 font-medium transition-colors ${
+              showFavourites
+                ? 'border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
+                : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+            }`}
           >
             {showFavourites ? '⭐ Showing Favourites' : '⭐ View Favourites'}
           </button>
@@ -170,7 +175,7 @@ function ExerciseLibrary() {
         ))}
 
         {filteredExercises.length === 0 && (
-          <p className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 text-center text-slate-500 dark:text-slate-400 sm:col-span-2 lg:col-span-3">
+          <p className="rounded-2xl border border-slate-200 bg-white p-6 text-center text-slate-500 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 sm:col-span-2 lg:col-span-3">
             No exercises found. Try changing your search or filters.
           </p>
         )}

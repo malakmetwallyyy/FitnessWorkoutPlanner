@@ -1,7 +1,7 @@
 function Footer() {
   return (
-    <footer className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-t dark:border-slate-700 p-6 mt-10 text-center">
-      <p className="text-slate-500 dark:text-slate-400 text-sm">
+    <footer className="mt-auto border-t border-slate-200 bg-white/60 py-6 text-center dark:border-slate-800 dark:bg-slate-950/40">
+      <p className="px-4 text-sm text-slate-500 dark:text-slate-400">
         © 2026 Fitness Planner. All rights reserved.
       </p>
     </footer>

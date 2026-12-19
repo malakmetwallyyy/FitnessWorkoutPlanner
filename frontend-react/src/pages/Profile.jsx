@@ -12,7 +12,7 @@ function Profile() {
 
       {/* Page heading */}
       <section>
-        <h1 className="text-3xl font-bold sm:text-4xl text-slate-900 dark:text-white">
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
           My Profile
         </h1>
 
@@ -22,7 +22,7 @@ function Profile() {
       </section>
 
       {/* Profile information */}
-      <section className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/20">
 
         <div className="flex flex-wrap items-center gap-5">
 
@@ -42,7 +42,7 @@ function Profile() {
               {user.email}
             </p>
 
-            <p className="mt-2 text-sm text-emerald-400">
+            <p className="mt-2 text-sm font-medium text-emerald-600 dark:text-emerald-400">
               Fitness Planner Member
             </p>
 
@@ -59,7 +59,7 @@ function Profile() {
       </section>
 
       {/* Personal information */}
-      <section className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/20">
 
         <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
           Personal Information
@@ -112,19 +112,19 @@ function Profile() {
       </section>
 
       {/* Fitness goal */}
-      <section className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/20">
 
         <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
           Your Current Fitness Goal
         </h2>
 
-        <p className="mt-1 text-lg font-semibold text-emerald-400">
+        <p className="mt-1 text-lg font-semibold text-emerald-600 dark:text-emerald-400">
           {user.goal || 'Improve Overall Fitness'}
         </p>
 
         <Link
           to="/edit-profile"
-          className="text-sm text-slate-500 dark:text-slate-400 hover:text-emerald-400"
+          className="mt-2 inline-block text-sm font-medium text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400"
         >
           Goal Setting →
         </Link>
@@ -132,7 +132,7 @@ function Profile() {
       </section>
 
       {/* Fitness information */}
-      <section className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/20">
 
         <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
           Fitness Information

@@ -53,7 +53,7 @@ function ExerciseDetails() {
         <p className="text-slate-500 dark:text-slate-400">
           This exercise does not exist.
         </p>
-        <Link to="/exercises" className="text-emerald-400">
+        <Link to="/exercises" className="font-medium text-emerald-600 hover:underline dark:text-emerald-400">
           Back to Exercise Library
         </Link>
       </div>
@@ -84,12 +84,12 @@ function ExerciseDetails() {
 
       <Link
         to="/exercises"
-        className="inline-block rounded-lg border border-slate-300 dark:border-slate-600 px-4 py-3 text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-slate-800"
+        className="inline-block self-start rounded-lg border border-slate-300 bg-white px-4 py-2.5 font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
       >
         ← Back to Library
       </Link>
 
-      <article className="space-y-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 sm:p-6">
+      <article className="space-y-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/20 sm:p-6">
 
         <div className="flex flex-col gap-6 md:flex-row">
 
@@ -101,7 +101,7 @@ function ExerciseDetails() {
 
           <div className="flex-1 space-y-3">
 
-            <span className="inline-block rounded-full bg-emerald-500/20 px-3 py-1 text-sm text-emerald-400">
+            <span className="inline-block rounded-full bg-emerald-500/15 px-3 py-1 text-sm font-medium text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-400">
               {exercise.category}
             </span>
 
@@ -129,7 +129,8 @@ function ExerciseDetails() {
 
               <button
                 onClick={toggleFavourite}
-                className="rounded-lg border border-slate-300 dark:border-slate-600 px-4 py-2 text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-slate-800"
+                aria-pressed={isFavourite}
+                className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 {isFavourite ? '❤️ In Favourites' : '🤍 Add to Favourites'}
               </button>
@@ -138,7 +139,7 @@ function ExerciseDetails() {
           </div>
         </div>
 
-        <hr className="border-slate-200 dark:border-slate-700" />
+        <hr className="border-slate-200 dark:border-slate-800" />
 
         <section>
           <h2 className="mb-3 text-xl font-semibold text-slate-900 dark:text-white">
@@ -152,8 +153,8 @@ function ExerciseDetails() {
           </ol>
         </section>
 
-        <section className="rounded-xl border border-amber-500/40 bg-slate-200/60 dark:bg-slate-800/60 p-4">
-          <h2 className="mb-3 text-xl font-semibold text-amber-400">
+        <section className="rounded-xl border border-amber-300 bg-amber-50 p-4 dark:border-amber-500/30 dark:bg-amber-500/10">
+          <h2 className="mb-3 text-xl font-semibold text-amber-700 dark:text-amber-400">
             ⚠️ Safety Tips & Common Mistakes
           </h2>
 

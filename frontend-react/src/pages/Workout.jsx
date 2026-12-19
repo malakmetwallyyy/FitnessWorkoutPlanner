@@ -5,13 +5,22 @@ import { useNavigate } from 'react-router-dom'
 import { AppContext } from '../context/AppContext'
 import { ToastContext } from '../components/ToastProvider'
 
+const inputClass =
+  'w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2 py-2 text-center text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-500'
+
 function Workout() {
   const navigate = useNavigate()
-  const { addWorkout } = useContext(AppContext)
+  const { addWorkout, exercises: libraryExercises } = useContext(AppContext)
   const { showToast } = useContext(ToastContext)
 
   const [seconds, setSeconds] = useState(0)
   const [restSeconds, setRestSeconds] = useState(0)
+
+  // Exercise picker state
+  const [pickerOpen, setPickerOpen] = useState(false)
+  const [pickValue, setPickValue] = useState('')
+  const [customName, setCustomName] = useState('')
+  const [pickerError, setPickerError] = useState('')
 
   const [exercises, setExercises] = useState([
     {
@@ -78,14 +87,17 @@ function Workout() {
   function addSet(exerciseId) {
     const updatedExercises = exercises.map((exercise) => {
       if (exercise.id === exerciseId) {
+        const previousSet = exercise.sets[exercise.sets.length - 1]
+
         return {
           ...exercise,
+          // Start the new set with the previous weight/reps so it is quick to fill in
           sets: [
             ...exercise.sets,
             {
               id: Date.now(),
-              weight: 0,
-              reps: 0,
+              weight: previousSet?.weight ?? '',
+              reps: previousSet?.reps ?? '',
               done: false
             }
           ]
@@ -98,16 +110,70 @@ function Workout() {
     setExercises(updatedExercises)
   }
 
-  function addExercise() {
+  function removeExercise(exerciseId) {
+    setExercises((current) => current.filter((exercise) => exercise.id !== exerciseId))
+  }
+
+  // Exercises from the library that are not already in this workout
+  const availableExercises = libraryExercises.filter((libraryExercise) => {
+    return !exercises.some(
+      (exercise) => exercise.name.toLowerCase() === libraryExercise.name.toLowerCase()
+    )
+  })
+
+  function openPicker() {
+    setPickerOpen(true)
+    setPickValue('')
+    setCustomName('')
+    setPickerError('')
+  }
+
+  function closePicker() {
+    setPickerOpen(false)
+    setPickValue('')
+    setCustomName('')
+    setPickerError('')
+  }
+
+  function handleAddExercise(event) {
+    event.preventDefault()
+
+    let name = ''
+
+    if (pickValue === 'custom') {
+      name = customName.trim()
+    } else if (pickValue) {
+      const chosen = libraryExercises.find((item) => String(item.id) === pickValue)
+      name = chosen ? chosen.name : ''
+    }
+
+    if (!name) {
+      setPickerError('Choose an exercise from the list or type a custom name.')
+      return
+    }
+
+    const alreadyAdded = exercises.some(
+      (exercise) => exercise.name.toLowerCase() === name.toLowerCase()
+    )
+
+    if (alreadyAdded) {
+      setPickerError('This exercise is already in your workout.')
+      return
+    }
+
+    const now = Date.now()
+
     const newExercise = {
-      id: Date.now(),
-      name: 'Cable Triceps Pushdown',
+      id: now,
+      name,
+      // A brand-new exercise starts with one empty set instead of copied numbers
       sets: [
-        { id: 1, weight: 20, reps: 12, done: false }
+        { id: now + 1, weight: '', reps: '', done: false }
       ]
     }
 
-    setExercises([...exercises, newExercise])
+    setExercises((current) => [...current, newExercise])
+    closePicker()
   }
 
   async function endWorkout() {
@@ -135,34 +201,36 @@ function Workout() {
     navigate('/dashboard')
   }
 
-  return (
-    <main className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-8">
+  const totalSets = exercises.reduce((total, exercise) => total + exercise.sets.length, 0)
 
-      <header className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 border-b border-slate-200 dark:border-slate-700 pb-6">
+  return (
+    <div className="mx-auto max-w-7xl space-y-6">
+
+      <header className="flex flex-col gap-4 border-b border-slate-200 pb-6 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
 
         <div>
-          <h1 className="text-3xl md:text-4xl font-bold text-emerald-500">
+          <h1 className="text-3xl font-bold tracking-tight text-emerald-600 dark:text-emerald-400 md:text-4xl">
             Active Workout
           </h1>
 
-          <p className="text-slate-500 dark:text-[#94A3B8] mt-2">
-            Chest & Triceps Routine
+          <p className="mt-2 text-slate-500 dark:text-slate-400">
+            Chest &amp; Triceps Routine · {exercises.length} {exercises.length === 1 ? 'exercise' : 'exercises'} · {totalSets} {totalSets === 1 ? 'set' : 'sets'}
           </p>
         </div>
 
         <button
           onClick={endWorkout}
-          className="bg-red-600 hover:bg-red-500 text-white font-semibold rounded-lg px-4 py-2"
+          className="rounded-lg bg-red-600 px-4 py-2.5 font-semibold text-white transition-colors hover:bg-red-500"
         >
           End Workout
         </button>
 
       </header>
 
-      <section className="bg-white dark:bg-[#111C2E] border border-slate-200 dark:border-slate-700 rounded-xl p-5 grid grid-cols-2 gap-4">
+      <section className="grid grid-cols-2 gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/20">
 
         <div className="text-center">
-          <p className="text-slate-500 dark:text-[#94A3B8] text-sm">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Workout Time
           </p>
 
@@ -172,17 +240,17 @@ function Workout() {
         </div>
 
         <div className="text-center">
-          <p className="text-slate-500 dark:text-[#94A3B8] text-sm">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Rest Timer
           </p>
 
-          <p className="text-3xl font-bold text-[#38BDF8]">
+          <p className="text-3xl font-bold text-sky-600 dark:text-sky-400">
             {formatTime(restSeconds)}
           </p>
 
           <button
             onClick={() => setRestSeconds(90)}
-            className="mt-2 text-sm text-emerald-400 hover:underline"
+            className="mt-2 text-sm font-medium text-emerald-600 hover:underline dark:text-emerald-400"
           >
             Start 90-second rest
           </button>
@@ -193,14 +261,27 @@ function Workout() {
       {exercises.map((exercise) => (
         <section
           key={exercise.id}
-          className="bg-white dark:bg-[#111C2E] border border-slate-200 dark:border-slate-700 rounded-xl p-5 space-y-4"
+          className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/20"
         >
 
-          <h2 className="text-xl md:text-2xl font-semibold text-emerald-400">
-            {exercise.name}
-          </h2>
+          <div className="flex items-start justify-between gap-3">
+            <h2 className="text-xl font-semibold text-emerald-600 dark:text-emerald-400 md:text-2xl">
+              {exercise.name}
+            </h2>
 
-          <div className="grid grid-cols-4 gap-2 sm:gap-4 text-slate-500 dark:text-[#94A3B8] text-xs sm:text-sm text-center font-semibold pb-2 border-b border-slate-200 dark:border-slate-700">
+            {exercises.length > 1 && (
+              <button
+                type="button"
+                onClick={() => removeExercise(exercise.id)}
+                aria-label={`Remove ${exercise.name} from workout`}
+                className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-500 transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-600 dark:border-slate-700 dark:text-slate-400 dark:hover:border-red-500/40 dark:hover:bg-red-500/10 dark:hover:text-red-300"
+              >
+                Remove
+              </button>
+            )}
+          </div>
+
+          <div className="grid grid-cols-4 gap-2 border-b border-slate-200 pb-2 text-center text-xs font-semibold text-slate-500 dark:border-slate-700 dark:text-slate-400 sm:gap-4 sm:text-sm">
             <div>Set</div>
             <div>Weight (kg)</div>
             <div>Reps</div>
@@ -210,7 +291,7 @@ function Workout() {
           {exercise.sets.map((set, index) => (
             <div
               key={set.id}
-              className="grid grid-cols-4 gap-2 sm:gap-4 items-center text-center"
+              className="grid grid-cols-4 items-center gap-2 text-center sm:gap-4"
             >
 
               <div className="font-bold text-slate-900 dark:text-white">
@@ -221,6 +302,8 @@ function Workout() {
                 <input
                   type="number"
                   min="0"
+                  inputMode="decimal"
+                  placeholder="0"
                   aria-label={`Set ${index + 1} weight in kg`}
                   value={set.weight}
                   onChange={(event) =>
@@ -228,10 +311,10 @@ function Workout() {
                       exercise.id,
                       set.id,
                       'weight',
-                      Number(event.target.value)
+                      event.target.value === '' ? '' : Number(event.target.value)
                     )
                   }
-                  className="w-full min-w-0 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded px-2 py-2 text-center text-slate-900 dark:text-white"
+                  className={inputClass}
                 />
               </div>
 
@@ -239,6 +322,8 @@ function Workout() {
                 <input
                   type="number"
                   min="0"
+                  inputMode="numeric"
+                  placeholder="0"
                   aria-label={`Set ${index + 1} repetitions`}
                   value={set.reps}
                   onChange={(event) =>
@@ -246,10 +331,10 @@ function Workout() {
                       exercise.id,
                       set.id,
                       'reps',
-                      Number(event.target.value)
+                      event.target.value === '' ? '' : Number(event.target.value)
                     )
                   }
-                  className="w-full min-w-0 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded px-2 py-2 text-center text-slate-900 dark:text-white"
+                  className={inputClass}
                 />
               </div>
 
@@ -266,7 +351,7 @@ function Workout() {
                       event.target.checked
                     )
                   }
-                  className="w-5 h-5 accent-emerald-500"
+                  className="h-5 w-5 accent-emerald-500"
                 />
               </div>
 
@@ -275,7 +360,7 @@ function Workout() {
 
           <button
             onClick={() => addSet(exercise.id)}
-            className="w-full border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg px-4 py-2 mt-4"
+            className="mt-4 w-full rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             + Add Set
           </button>
@@ -283,14 +368,104 @@ function Workout() {
         </section>
       ))}
 
-      <button
-        onClick={addExercise}
-        className="w-full bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold rounded-lg px-4 py-4 text-lg"
-      >
-        + Add Another Exercise
-      </button>
+      {pickerOpen ? (
+        <form
+          onSubmit={handleAddExercise}
+          className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/20"
+        >
+          <div>
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+              Add an exercise
+            </h2>
 
-    </main>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+              Pick an exercise from the library or add your own. It starts with one empty set.
+            </p>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="flex flex-col gap-2">
+              <label htmlFor="exercise-picker" className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                Exercise
+              </label>
+
+              <select
+                id="exercise-picker"
+                value={pickValue}
+                onChange={(event) => {
+                  setPickValue(event.target.value)
+                  setPickerError('')
+                }}
+                className="rounded-lg border border-slate-300 bg-white p-3 text-slate-900 outline-none transition-colors focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+              >
+                <option value="">
+                  {availableExercises.length === 0 ? 'All library exercises added' : 'Choose an exercise...'}
+                </option>
+
+                {availableExercises.map((item) => (
+                  <option key={item.id} value={String(item.id)}>
+                    {item.name} — {item.targetMuscles}
+                  </option>
+                ))}
+
+                <option value="custom">Custom exercise...</option>
+              </select>
+            </div>
+
+            {pickValue === 'custom' && (
+              <div className="flex flex-col gap-2">
+                <label htmlFor="custom-exercise-name" className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                  Exercise name
+                </label>
+
+                <input
+                  id="custom-exercise-name"
+                  type="text"
+                  value={customName}
+                  onChange={(event) => {
+                    setCustomName(event.target.value)
+                    setPickerError('')
+                  }}
+                  placeholder="e.g. Incline Dumbbell Press"
+                  className="rounded-lg border border-slate-300 bg-white p-3 text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-500"
+                />
+              </div>
+            )}
+          </div>
+
+          {pickerError && (
+            <p role="alert" className="text-sm text-red-600 dark:text-red-400">
+              {pickerError}
+            </p>
+          )}
+
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="submit"
+              className="rounded-lg bg-emerald-500 px-5 py-2.5 font-semibold text-slate-950 transition-colors hover:bg-emerald-400"
+            >
+              Add Exercise
+            </button>
+
+            <button
+              type="button"
+              onClick={closePicker}
+              className="rounded-lg border border-slate-300 bg-white px-5 py-2.5 font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      ) : (
+        <button
+          onClick={openPicker}
+          className="w-full rounded-lg bg-emerald-500 px-4 py-4 text-lg font-bold text-slate-950 transition-colors hover:bg-emerald-400"
+        >
+          + Add Another Exercise
+        </button>
+      )}
+
+    </div>
   )
 }
 

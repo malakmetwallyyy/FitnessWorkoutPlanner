@@ -2,7 +2,7 @@
 function Skeleton({ className = '', isCircle = false }) {
   return (
     <div
-      className={`animate-pulse rounded-xl bg-slate-300 dark:bg-slate-700 ${isCircle ? 'rounded-full' : ''} ${className}`}
+      className={`animate-pulse rounded-xl bg-slate-200 dark:bg-slate-800 ${isCircle ? 'rounded-full' : ''} ${className}`}
       aria-hidden="true"
     />
   )

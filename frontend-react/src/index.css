@@ -1,5 +1,8 @@
-
 @import "tailwindcss";
+
+/* Tailwind v4 defaults the `dark:` variant to the OS setting.
+   Our theme is controlled by the `.dark` class on <html>, so wire it up here. */
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* Fitness Planner main theme */
 
@@ -13,6 +16,13 @@ html {
   width: 100%;
   overflow-x: clip;
   scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+/* React root */
+#root {
+  width: 100%;
+  min-height: 100vh;
 }
 
 /* Main body */
@@ -20,15 +30,12 @@ body {
   margin: 0;
   width: 100%;
   min-width: 320px;
-  font-family: "Inter", Arial, sans-serif;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   background-color: var(--bg);
   color: var(--text);
-}
-
-/* React root */
-#root {
-  width: 100%;
-  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 /* Responsive images and videos */
@@ -78,17 +85,21 @@ video {
 
 /* Theme variables for light/dark mode (applied via .light / .dark class on <html>) */
 html.light {
-  --bg: #ffffff;
-  --card: #f8fafc;
+  color-scheme: light;
+  --bg: #f4f6fb;
+  --bg-glow: rgba(16, 185, 129, 0.08);
+  --card: #ffffff;
   --text: #0f172a;
   --muted: #64748b;
-  --accent: #10b981;
+  --accent: #059669;
 }
 
 html.dark {
-  --bg: #0B1220;
-  --card: #1e293b;
-  --text: #F8FAFC;
+  color-scheme: dark;
+  --bg: #070d19;
+  --bg-glow: rgba(16, 185, 129, 0.10);
+  --card: #0f1a2e;
+  --text: #f1f5f9;
   --muted: #94a3b8;
   --accent: #34d399;
 }
@@ -96,4 +107,17 @@ html.dark {
 html {
   background-color: var(--bg);
   color: var(--text);
+}
+
+/* Soft ambient glow behind the whole app so both themes feel less flat */
+body {
+  background-image: radial-gradient(1100px 520px at 50% -180px, var(--bg-glow), transparent 70%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Keep keyboard focus visible in both themes */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #10b981;
+  outline-offset: 2px;
 }

@@ -4,8 +4,8 @@
   "description": "Mock REST backend for Fitness & Workout Planner (json-server)",
   "main": "server.js",
   "scripts": {
-    "start": "json-server --watch db.json --port 3001 --middleware ./middleware.js",
-    "dev": "json-server --watch db.json --port 3001 --delay 500"
+    "start": "node server.js",
+    "dev": "node server.js"
   },
   "dependencies": {
     "json-server": "^0.17.4"

@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- context and provider intentionally live together */
 import { createContext, useState, useEffect } from 'react'
 
 export const ThemeContext = createContext()
@@ -9,7 +10,7 @@ function ThemeProvider({ children }) {
     }
 
     const saved = localStorage.getItem('fwp_theme')
-    if (saved) {
+    if (saved === 'light' || saved === 'dark') {
       return saved
     }
 
@@ -23,6 +24,7 @@ function ThemeProvider({ children }) {
 
     root.classList.remove('light', 'dark')
     root.classList.add(theme)
+    root.style.colorScheme = theme
 
     localStorage.setItem('fwp_theme', theme)
   }, [theme])
@@ -32,7 +34,7 @@ function ThemeProvider({ children }) {
   }
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   )

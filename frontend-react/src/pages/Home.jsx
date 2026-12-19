@@ -21,9 +21,9 @@ function Home() {
   if (error) {
     return (
       <div className="mx-auto max-w-7xl space-y-8">
-        <h1 className="text-3xl font-bold sm:text-4xl">Home</h1>
+        <h1 className="text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl">Home</h1>
         <p className="mt-2 text-slate-500 dark:text-slate-400">Welcome back, {user.name}!</p>
-        <section className="rounded-xl border border-red-500/30 bg-red-900/20 p-6 text-red-200">
+        <section className="rounded-xl border border-red-300 bg-red-50 p-6 text-red-700 dark:border-red-500/30 dark:bg-red-950/30 dark:text-red-300">
           {error}
         </section>
       </div>
@@ -106,12 +106,12 @@ function Home() {
     <div className="mx-auto max-w-7xl space-y-8">
 
       {/* Welcome section */}
-      <section>
-        <p className="mb-2 text-emerald-400">
-          YOUR FITNESS JOURNEY
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/20">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+          Your Fitness Journey
         </p>
 
-        <h1 className="text-3xl font-bold sm:text-4xl">
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
           Welcome back, {user.name}!
         </h1>
 
@@ -122,7 +122,7 @@ function Home() {
 
       {/* Weekly statistics */}
       <section>
-        <h2 className="mb-4 text-xl font-semibold">
+        <h2 className="mb-4 text-xl font-semibold text-slate-900 dark:text-white">
           This Week
         </h2>
 
@@ -150,10 +150,10 @@ function Home() {
       </section>
 
       {/* Next workout */}
-      <section className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/20">
 
-        <p className="text-sm font-semibold text-emerald-400">
-          YOUR NEXT WORKOUT
+        <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+          Your Next Workout
         </p>
 
         {nextWorkout ? (
@@ -171,7 +171,7 @@ function Home() {
               <p>Exercises: {nextWorkout.exercises}</p>
             </div>
 
-            <Link to="/workout">
+            <Link to="/workout" className="mt-5 inline-block">
               <Button>
                 Start Workout
               </Button>
@@ -187,7 +187,7 @@ function Home() {
               You have no scheduled workouts. Add a new workout to get started.
             </p>
 
-            <Link to="/workout">
+            <Link to="/workout" className="mt-5 inline-block">
               <Button>
                 View Workouts
               </Button>
@@ -198,7 +198,7 @@ function Home() {
       </section>
 
       {/* Current routine */}
-      <section className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5">
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/20">
 
         <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
           Current Routine
@@ -214,7 +214,7 @@ function Home() {
 
         <Link
           to="/workout"
-          className="mt-4 inline-block font-semibold text-emerald-400 hover:text-emerald-300"
+          className="mt-4 inline-block font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300"
         >
           View Workouts →
         </Link>

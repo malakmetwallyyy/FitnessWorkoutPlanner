@@ -13,7 +13,7 @@ function LoadingSpinner({ size = 'large', text = 'Loading...' }) {
     >
       <span
         aria-hidden="true"
-        className={`${sizeClasses[size] || sizeClasses.large} rounded-full border-4 border-slate-300 dark:border-slate-600 border-t-emerald-500 animate-spin`}
+        className={`${sizeClasses[size] || sizeClasses.large} animate-spin rounded-full border-4 border-slate-200 border-t-emerald-500 dark:border-slate-700`}
       ></span>
 
       <p className="text-sm text-slate-500 dark:text-slate-400">{text}</p>

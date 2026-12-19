@@ -15,18 +15,18 @@ function ProtectedLayout() {
   }
 
   return (
-    <>
+    <div className="flex min-h-screen flex-col">
       <Navbar />
 
       <main
         key={location.pathname}
-        className="page-fade mx-auto min-h-screen max-w-7xl p-4 sm:p-6 lg:p-8"
+        className="page-fade mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8"
       >
         <Outlet />
       </main>
 
       <Footer />
-    </>
+    </div>
   )
 }
 
